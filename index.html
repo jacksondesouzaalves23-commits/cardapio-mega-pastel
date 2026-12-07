@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0807">
 <title>Cardápio Mega Pastel</title>
-<meta name="description" content="Cardápio digital: pastéis salgados e doces, pedido direto pelo WhatsApp.">
+<meta name="description" content="Cardápio Mega Pastel: pastéis salgados, da casa e doces, batata frita e bebidas. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE neighbourhood pastelaria with a showy crest: proud, warm, quick to order on a phone
-   IDEA the shop's own crest: black night, engraved silver capitals, an ornate copper ring and the gold of the fried dough
-   PICTURE the Mega Pastel crest itself, large on the black band over a faint copper halo
-   COLOUR black band and footer, white ground, the crest's copper for every order action, silver grey for small hero text
+   IDEA the shop's printed menu board: black night, silver script, fried-dough orange and yellow prices
+   PICTURE the Mega Pastel crest itself, large on the black band over a warm orange halo
+   COLOUR black everywhere (night orders on a phone), the board's orange for every order action and the section titles, the board's yellow for prices
    TYPE Cinzel (the crest's engraved capitals) for the boards, Cormorant Garamond for the hero and footer text, Figtree for the menu and order form
    LAYOUT laptop: black band with the crest left and slogan, status, delivery facts right; then menu left and sticky order panel right; phone: crest beside the slogan, then status and facts, tabs, menu, orange order bar opening a sheet */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#5c5c5c,#ababab);--line:light-dark(#ececec,#262626);--sun:#050505;--sunink:#f4f4f4;--chrome:#c3c8cf;--red:#cf9273;--redhov:#dfa98c;--ctaink:#121212;--redtx:light-dark(#b8260f,#ff8a6e);--panel:light-dark(#fafafa,#151515);--field:light-dark(#fff,#0a0a0a);--ok:light-dark(#137a43,#62d394)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0807;--ink:#f6f1ea;--mute:#b5a898;--line:#2c231c;--edge:#6b5f55;--sun:#050404;--sunink:#f4efe8;--chrome:#c3c8cf;--red:#ff8a1f;--redhov:#ffa54d;--ctaink:#170b02;--gold:#ffd23f;--redtx:#ff8a6e;--panel:#14100d;--field:#0d0a08;--ok:#62d394}
+::selection{background:var(--red);color:var(--ctaink)}
+input,textarea{caret-color:var(--red)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -28,16 +29,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,syste
 .disp{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:700;letter-spacing:.01em}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.hero{background:radial-gradient(42% 70% at 24% 50%,#2b201c 0%,#111115 55%,#060607 100%);color:var(--sunink)}
+.hero{background:radial-gradient(45% 75% at 24% 50%,#3d1b06 0%,#150d08 55%,#070504 100%);color:var(--sunink);border-bottom:1px solid rgba(255,138,31,.28)}
 .hgrid{display:grid;grid-template-columns:clamp(220px,30vw,360px) minmax(0,1fr);grid-template-areas:"logo txt";align-items:center;column-gap:clamp(24px,5vw,72px)}
 .logo{grid-area:logo;margin:0}
 .logo img{display:block;width:100%;height:auto}
 .txt{grid-area:txt;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .slogan{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:.02em;color:#ecebe8;background:linear-gradient(180deg,#fff 0%,#e6e4e0 44%,#a7a49f 54%,#f2f0ec 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance}
-.status{margin:0;display:flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(207,146,115,.55);border-radius:999px;background:rgba(207,146,115,.08);color:#f3efe9;font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;white-space:nowrap}
+.status{margin:0;display:flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(255,138,31,.55);border-radius:999px;background:rgba(255,138,31,.08);color:#f3efe9;font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;white-space:nowrap}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--chrome)}
 .status.on i{background:#6ee49a;box-shadow:0 0 0 4px rgba(110,228,154,.2)}
-.info{display:flex;flex-wrap:wrap;gap:10px 44px;margin:8px 0 0;padding-top:18px;border-top:1px solid rgba(207,146,115,.35)}
+.info{display:flex;flex-wrap:wrap;gap:10px 44px;margin:8px 0 0;padding-top:18px;border-top:1px solid rgba(255,138,31,.3)}
 .info div{display:grid}
 .info dt{font:italic 500 17px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--chrome)}
 .info dd{margin:2px 0 0;font:600 16px/1.3 Cinzel,Georgia,serif;letter-spacing:.03em;color:#f3efe9;white-space:nowrap}
@@ -48,25 +49,26 @@ button,input,textarea{font:inherit;color:inherit}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800}
 .tabs a:hover{background:var(--line)}
-.tabs a.on{background:var(--ink);color:var(--bg)}
+.tabs a.on{background:var(--red);color:var(--ctaink)}
 main{padding-top:20px;padding-bottom:120px}
 .wrap{display:grid;gap:28px 40px}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .busca{position:relative;flex:1 1 260px;max-width:420px}
-.busca input{width:100%;min-height:46px;padding:10px 14px 10px 42px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;background:var(--field);font-size:16px}
+.busca input{width:100%;min-height:46px;padding:10px 14px 10px 42px;border:1.5px solid var(--edge);border-radius:999px;background:var(--field);font-size:16px}
 .busca svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2.4;stroke-linecap:round}
 .aviso{margin:0;color:var(--mute);font-size:14px}
 .sec{scroll-margin-top:80px}
 .shead{display:flex;align-items:center;gap:16px;margin:30px 0 4px}
-.sec h2{margin:0 0 2px;font-size:clamp(28px,3.4vw,34px);line-height:1.05}
+.sec h2{margin:0 0 2px;font-size:clamp(26px,3.4vw,34px);line-height:1.1;color:var(--red);background:linear-gradient(180deg,#ffc871 0%,#ff8a1f 58%,#e5580a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .shead .sub{margin:0}
-.sfoto{flex:none;width:100px;height:100px;border-radius:22px;object-fit:cover;box-shadow:0 6px 14px rgba(60,25,0,.22)}
+.sfoto{flex:none;width:100px;height:100px;border-radius:22px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,150,60,.35),0 8px 18px rgba(0,0,0,.55)}
 @media(max-width:600px){.sfoto{width:76px;height:76px;border-radius:18px}}
 .sub{margin:0 0 4px;color:var(--mute)}
 .items{display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt act" "pr act";align-items:center;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item>div:first-child{grid-area:txt}
 .item[hidden]{display:none}
-.item h3{margin:0;font-size:17px;line-height:1.3;font-weight:800}
+.item h3{margin:0;font-size:16px;line-height:1.3;font-weight:800;text-wrap:balance}
 .item p{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
 .veg{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);font-size:13px;font-weight:700}
 .tams{display:grid;width:max-content;grid-auto-flow:column;grid-auto-columns:50px;gap:3px;margin-top:10px;padding:3px;border-radius:12px;background:var(--line)}
@@ -74,20 +76,21 @@ main{padding-top:20px;padding-bottom:120px}
 .tams input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .tams span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;color:var(--mute);font-weight:800;font-size:15px;cursor:pointer;transition:background-color .15s,color .15s}
 .tams label:hover span{color:var(--ink)}
-.tams input:checked+span{background:var(--field);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.tams input:checked+span{background:var(--red);color:var(--ctaink)}
 .tams input:focus-visible+span{outline:3px solid var(--ink);outline-offset:1px}
 .tq{position:absolute;top:-6px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:var(--ctaink);font-size:11px;font-weight:800;line-height:19px;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
 .tq[hidden]{display:none}
-.side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px}
-.price{font-weight:800;font-size:17px;white-space:nowrap}
-.add{min-width:112px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.side{display:contents}
+.side>div{grid-area:act}
+.price{grid-area:pr;justify-self:start;font-weight:800;font-size:16px;white-space:nowrap;color:var(--gold);font-variant-numeric:tabular-nums}
+.add{min-width:112px;min-height:44px;padding:0 18px;border:2px solid var(--red);border-radius:999px;background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .add:hover{background:var(--red);border-color:var(--red);color:var(--ctaink)}
 .step{display:inline-flex;align-items:center;justify-content:space-between;min-width:112px;border-radius:999px;background:var(--red);color:var(--ctaink)}
 .step button{width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ctaink);font-size:22px;font-weight:800;line-height:1;cursor:pointer}
 .step button:hover{background:rgba(0,0,0,.15)}
 .step output{min-width:20px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .vazio{padding:28px 0;color:var(--mute);font-size:17px}
-.cart{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.cart{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;scrollbar-color:var(--edge) transparent}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cart h2{margin:0;font-size:28px;line-height:1.05}
 .cart h2:focus{outline:none}
@@ -105,13 +108,13 @@ legend,.lg{font-weight:800;font-size:15px;margin:16px 0 6px;padding:0}
 .seg label{position:relative;display:block}
 .seg input{position:absolute;inset:0;opacity:0;margin:0}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px;font-weight:800;font-size:15px;text-align:center;line-height:1.2;cursor:pointer}
-.seg input:checked+span{background:var(--field);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.seg input:checked+span{background:var(--red);color:var(--ctaink)}
 .seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:1px}
 .fld{display:grid;gap:4px;margin-top:12px}
 .fld[hidden],#end[hidden]{display:none}
 .fld label{font-weight:800;font-size:15px}
 .fld small{font-weight:400;color:var(--mute);font-size:14px}
-.fld input,.fld textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;background:var(--field);font-size:16px}
+.fld input,.fld textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--edge);border-radius:12px;background:var(--field);font-size:16px}
 .fld textarea{resize:vertical;min-height:72px}
 .fld [aria-invalid=true]{border-color:var(--redtx)}
 .err{color:var(--redtx);font-size:14px;font-weight:700;margin:0}
@@ -123,19 +126,20 @@ legend,.lg{font-weight:800;font-size:15px;margin:16px 0 6px;padding:0}
 .tot dt{color:var(--mute)}
 .tot dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tot .big dt,.tot .big dd{color:var(--ink);font-size:20px;font-weight:800}
+.tot .big dd{color:var(--gold)}
 .closed{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--line);font-size:14px;font-weight:600}
 .closed[hidden]{display:none}
 .send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:14px;padding:0 18px;border-radius:14px;background:var(--red);color:var(--ctaink);font-weight:800;font-size:17px;text-decoration:none;text-align:center}
 .send:hover{background:var(--redhov)}
 .send svg{width:22px;height:22px;flex:none;fill:currentColor}
-.copy{width:100%;min-height:46px;margin-top:8px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:14px;background:transparent;font-weight:700;cursor:pointer}
+.copy{width:100%;min-height:46px;margin-top:8px;border:1.5px solid var(--edge);border-radius:14px;background:transparent;font-weight:700;cursor:pointer}
 .copy:hover{background:var(--line)}
 .sent{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--ok)}
 .shade{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.55)}
 .shade[hidden],.bar[hidden]{display:none}
 .bar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px;border:0;border-radius:16px;background:var(--red);color:var(--ctaink);font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .bar .q{display:inline-grid;place-items:center;min-width:28px;height:28px;margin-right:8px;padding:0 7px;border-radius:999px;background:var(--ctaink);color:var(--red);font-size:15px}
-.foot{background:var(--sun);color:var(--sunink);font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;padding-bottom:calc(clamp(24px,4vw,48px) + 84px)}
+.foot{border-top:1px solid rgba(255,138,31,.28);background:var(--sun);color:var(--sunink);font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;padding-bottom:calc(clamp(24px,4vw,48px) + 84px)}
 .fin{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
 .fname{margin:0 0 6px;font-size:34px;line-height:1.05;color:var(--red)}
 .foot h2{margin:0 0 8px;font:700 16px/1.2 Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--red)}
@@ -157,9 +161,9 @@ legend,.lg{font-weight:800;font-size:15px;margin:16px 0 6px;padding:0}
 <header class="hero">
 <div class="band">
 <div class="hgrid">
-<h1 class="logo" id="loja"><img src="mega-logo.webp" alt="Mega Pastel" width="760" height="774" fetchpriority="high"></h1>
+<h1 class="logo" id="loja"><img src="mega-logo.webp?v=4" alt="Mega Pastel" width="760" height="760" fetchpriority="high"></h1>
 <div class="txt">
-<p class="slogan disp" id="slogan">Pastéis fritos na hora, salgados e doces.</p>
+<p class="slogan disp" id="slogan">Sabor que conquista!</p>
 <p class="status" id="status" role="status"><i></i><span id="st-t">Fechado</span></p>
 <dl class="info">
 <div><dt>Tempo de entrega</dt><dd id="i-tempo"></dd></div>
@@ -209,7 +213,7 @@ legend,.lg{font-weight:800;font-size:15px;margin:16px 0 6px;padding:0}
 <p class="hint" id="pag-hint"></p>
 </fieldset>
 <div class="fld" id="troco-f" hidden><label for="troco">Troco para quanto? <small>(opcional)</small></label><input id="troco" name="troco" inputmode="decimal" placeholder="Ex.: 50" aria-describedby="e-troco"><p class="err" id="e-troco"></p></div>
-<div class="fld"><label for="obs">Observações <small>(opcional)</small></label><textarea id="obs" name="obs" rows="2" placeholder="Ex.: carne sem azeitona, refri de guaraná"></textarea></div>
+<div class="fld"><label for="obs">Observações <small>(opcional)</small></label><textarea id="obs" name="obs" rows="2" placeholder="Ex.: refri lata de guaraná, adicional de queijo no pastel de carne"></textarea></div>
 <dl class="tot">
 <div><dt>Subtotal</dt><dd id="t-sub"></dd></div>
 <div id="t-ent-row"><dt>Entrega</dt><dd id="t-ent"></dd></div>
@@ -242,7 +246,8 @@ legend,.lg{font-weight:800;font-size:15px;margin:16px 0 6px;padding:0}
 /* ====== EDITE AQUI: dados da pastelaria ====== */
 const CONFIG={
   nome:'Mega Pastel',
-  slogan:'Pastéis fritos na hora, salgados e doces.',
+  slogan:'Sabor que conquista!',
+  frase:'Qualidade, sabor e muito mais para você!',
   whatsapp:'5548988335054',            // só números, com 55 + DDD. Ex.: '5511912345678'. Vazio = o cliente escolhe o contato
   telefone:'',            // como aparece no rodapé. Ex.: '(11) 91234-5678'
   instagram:'',           // sem @. Ex.: 'pasteldourado'
@@ -251,40 +256,75 @@ const CONFIG={
   pagamentos:'Pix, cartão ou dinheiro',
   area:'Entregamos em até 5 km da loja.',
   horario:{0:[18,23],1:null,2:[18,23],3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
-  aviso:'Cardápio de exemplo: sabores e preços são provisórios.'
+  aviso:''
 };
-// p:1 = preço único; p:{P:8,M:10,G:12} = preço de cada tamanho (o cliente escolhe P, M ou G)
+// p = preço em reais (use ponto: 16.99). Para ter tamanhos, use p:{P:10,M:12,G:14}.
+// aba = nome curto na barra de categorias. c = nome no pedido, se for diferente do nome no cardápio.
 const MENU=[
- {id:'salgados',nome:'Salgados',sub:'Massa fininha e crocante, frita na hora do pedido.',foto:'cat-salgados.webp',alt:'Pastel salgado aberto com recheio',itens:[
-  {id:'carne',n:'Carne',d:'Carne moída temperada com cebola, azeitona e cheiro-verde.',p:{P:1,M:2,G:3}},
-  {id:'queijo',n:'Queijo',d:'Muçarela derretida, daquela que puxa.',p:{P:1,M:2,G:3},v:1},
-  {id:'frango',n:'Frango com requeijão',d:'Frango desfiado temperado e requeijão cremoso.',p:{P:1,M:2,G:3}},
-  {id:'pizza',n:'Pizza',d:'Muçarela, presunto, tomate e orégano.',p:{P:1,M:2,G:3}},
-  {id:'calabresa',n:'Calabresa com queijo',d:'Calabresa acebolada e muçarela.',p:{P:1,M:2,G:3}},
-  {id:'carnequeijo',n:'Carne com queijo',d:'O clássico de carne com muçarela.',p:{P:1,M:2,G:3}},
-  {id:'palmito',n:'Palmito',d:'Palmito refogado com tomate e cheiro-verde.',p:{P:1,M:2,G:3},v:1},
-  {id:'milho',n:'Milho com queijo',d:'Milho verde e muçarela.',p:{P:1,M:2,G:3},v:1}]},
- {id:'especiais',nome:'Especiais',sub:'Recheios caprichados, com ingredientes especiais.',foto:'cat-especiais.webp',alt:'Pastel especial aberto com recheio caprichado',itens:[
-  {id:'carneseca',n:'Carne seca com queijo coalho',d:'Carne seca desfiada, cebola roxa e queijo coalho.',p:{P:1,M:2,G:3}},
-  {id:'camarao',n:'Camarão com requeijão',d:'Camarão refogado no alho com requeijão cremoso.',p:{P:1,M:2,G:3}},
-  {id:'costela',n:'Costela com barbecue',d:'Costela desfiada no molho barbecue com muçarela.',p:{P:1,M:2,G:3}},
-  {id:'quatroqueijos',n:'Quatro queijos',d:'Muçarela, provolone, parmesão e requeijão.',p:{P:1,M:2,G:3},v:1}]},
- {id:'doces',nome:'Doces',sub:'Pra sobremesa, com recheio bem cremoso.',foto:'cat-doces.webp',alt:'Pastel doce aberto com recheio cremoso',itens:[
-  {id:'chocolate',n:'Chocolate',d:'Chocolate ao leite cremoso.',p:{P:1,M:2,G:3},v:1},
-  {id:'brigadeiro',n:'Brigadeiro',d:'Brigadeiro de colher com granulado.',p:{P:1,M:2,G:3},v:1},
-  {id:'romeu',n:'Romeu e Julieta',d:'Goiabada cascão com queijo minas.',p:{P:1,M:2,G:3},v:1},
-  {id:'banana',n:'Banana com canela',d:'Banana, açúcar e canela.',p:{P:1,M:2,G:3},v:1},
-  {id:'docedeleite',n:'Doce de leite',d:'Doce de leite cremoso.',p:{P:1,M:2,G:3},v:1},
-  {id:'chocococo',n:'Chocolate com coco',d:'Chocolate ao leite e coco ralado.',p:{P:1,M:2,G:3},v:1},
-  {id:'avela',n:'Creme de avelã com morango',d:'Creme de avelã e morango fresco.',p:{P:1,M:2,G:3},v:1},
-  {id:'branco',n:'Chocolate branco com morango',d:'Chocolate branco cremoso e morango fresco.',p:{P:1,M:2,G:3},v:1}]},
- {id:'bebidas',nome:'Bebidas',sub:'Bem geladas. O sabor do refri ou do suco, escreva nas observações.',itens:[
-  {id:'caldo',n:'Caldo de cana 500 ml',d:'Puro ou com limão.',p:1},
-  {id:'lata',n:'Refrigerante lata 350 ml',d:'Cola, guaraná ou laranja.',p:1},
-  {id:'doislitros',n:'Refrigerante 2 litros',d:'Cola ou guaraná.',p:1},
-  {id:'suco',n:'Suco natural 500 ml',d:'Laranja, limão ou maracujá.',p:1},
-  {id:'agua',n:'Água mineral 500 ml',d:'Com ou sem gás.',p:1},
-  {id:'coco',n:'Água de coco 300 ml',d:'Natural, gelada.',p:1}]}
+ {id:'salgados',nome:'Pastéis Salgados',aba:'Salgados',sub:'Massa crocante, frita na hora do pedido.',foto:'cat-salgados.webp',alt:'Pastel salgado aberto com recheio',itens:[
+  {id:'carne',n:'Pastel de Carne',p:16.99},
+  {id:'carnequeijo',n:'Carne com Queijo',p:17.99},
+  {id:'carnecheddar',n:'Carne com Cheddar',p:17.99},
+  {id:'carnecatupiry',n:'Carne com Catupiry',p:17.99},
+  {id:'carneovo',n:'Carne com Ovo',p:15.90},
+  {id:'carnebacon',n:'Carne com Bacon',p:16.99},
+  {id:'frango',n:'Pastel de Frango',p:15.00},
+  {id:'frangoqueijo',n:'Frango com Queijo',p:16.99},
+  {id:'frangocheddar',n:'Frango com Cheddar',p:17.00},
+  {id:'frangocatupiry',n:'Frango com Catupiry',p:16.00},
+  {id:'frangoovo',n:'Frango com Ovo',p:15.99},
+  {id:'frangobacon',n:'Frango com Bacon',p:17.99},
+  {id:'queijo',n:'Pastel de Queijo',p:16.90},
+  {id:'queijocalabresa',n:'Queijo com Calabresa',p:17.90},
+  {id:'queijocatupiry',n:'Queijo com Catupiry',p:17.00},
+  {id:'queijocheddar',n:'Queijo com Cheddar',p:17.90},
+  {id:'calabresa',n:'Pastel de Calabresa',p:16.00},
+  {id:'calabresaqueijo',n:'Calabresa com Queijo',p:17.00},
+  {id:'calabresacheddar',n:'Calabresa com Queijo Cheddar',p:17.00},
+  {id:'calabresacatupiry',n:'Calabresa com Catupiry Cheddar',p:18.00}]},
+ {id:'casa',nome:'Pastéis da Casa',aba:'Da Casa',sub:'As receitas que levam o nome da casa.',foto:'cat-especiais.webp',alt:'Pastel da casa aberto com recheio caprichado',itens:[
+  {id:'mistao',n:'Mistão',d:'Frango, carne, queijo, ovo e catupiry.',p:24.90},
+  {id:'pizza',n:'Pizza',d:'Queijo, presunto, calabresa e orégano.',p:21.90},
+  {id:'megasabor',n:'Mega Sabor',d:'Calabresa, carne, queijo e milho.',p:21.90}]},
+ {id:'doces',nome:'Pastéis Doces',aba:'Doces',sub:'Para fechar o pedido com sobremesa.',foto:'cat-doces.webp',alt:'Pastel doce aberto com recheio cremoso',itens:[
+  {id:'chocbranco',n:'Chocolate Branco',p:15.00},
+  {id:'chocpreto',n:'Chocolate Preto',p:15.00},
+  {id:'prestigiopreto',n:'Prestígio',d:'Chocolate preto e coco.',c:'Prestígio (preto e coco)',p:15.00},
+  {id:'prestigiobranco',n:'Prestígio Branco',d:'Chocolate branco e coco.',c:'Prestígio (branco e coco)',p:15.00},
+  {id:'shot',n:'Shot',d:'Chocolate preto e amendoim.',c:'Shot (preto e amendoim)',p:15.00}]},
+ {id:'batatas',nome:'Batatas Fritas',aba:'Batatas',sub:'Porções de 500 g e 800 g.',itens:[
+  {id:'batata500',n:'Batata Frita 500 g',p:36.99},
+  {id:'batata800',n:'Batata Frita 800 g',p:42.00},
+  {id:'batata500cb',n:'Batata 500 g com Queijo, Cheddar e Bacon',p:49.99},
+  {id:'batata800cb',n:'Batata 800 g com Queijo, Cheddar e Bacon',p:56.99},
+  {id:'batata500qo',n:'Batata 500 g com Queijo e Orégano',p:37.00},
+  {id:'batata800qo',n:'Batata 800 g com Queijo e Orégano',p:45.00}]},
+ {id:'bebidas',nome:'Bebidas',sub:'Bem geladas. Venda de bebida alcoólica só para maiores de 18 anos.',itens:[
+  {id:'coca2l',n:'Coca-Cola 2 L',p:17.00},
+  {id:'cocazero',n:'Coca-Cola Zero 1,5 L',p:16.00},
+  {id:'coca600',n:'Coca-Cola 600 ml',p:14.00},
+  {id:'lata',n:'Refri Lata',d:'Escreva o sabor nas observações.',p:8.00},
+  {id:'pureza2l',n:'Pureza 2 L',p:15.00},
+  {id:'pureza1l',n:'Pureza 1 L',p:12.00},
+  {id:'fanta2l',n:'Fanta 2 L',p:15.00},
+  {id:'delvalleuva',n:'Del Valle Uva',p:6.00},
+  {id:'delvallepessego',n:'Del Valle Pêssego',p:6.00},
+  {id:'amstel',n:'Amstel',d:'Cerveja.',p:8.00},
+  {id:'heineken',n:'Heineken',d:'Cerveja.',p:10.00},
+  {id:'brahma',n:'Brahma',d:'Cerveja.',p:7.99},
+  {id:'original',n:'Original',d:'Cerveja.',p:8.99},
+  {id:'agua',n:'Água',p:5.00}]},
+ {id:'adicionais',nome:'Adicionais',sub:'Para turbinar o pastel. Nas observações, diga em qual pastel vai cada adicional.',itens:[
+  {id:'ad-queijo',n:'Queijo',c:'Adicional de queijo',p:4.00},
+  {id:'ad-catupiry',n:'Catupiry',c:'Adicional de catupiry',p:4.00},
+  {id:'ad-cheddar',n:'Cheddar',c:'Adicional de cheddar',p:4.00},
+  {id:'ad-carne',n:'Carne',c:'Adicional de carne',p:5.00},
+  {id:'ad-frango',n:'Frango',c:'Adicional de frango',p:3.50},
+  {id:'ad-ovo',n:'Ovo',c:'Adicional de ovo',p:2.00},
+  {id:'ad-calabresa',n:'Calabresa',c:'Adicional de calabresa',p:4.50},
+  {id:'ad-presunto',n:'Presunto',c:'Adicional de presunto',p:4.00},
+  {id:'ad-bacon',n:'Bacon',c:'Adicional de bacon',p:5.00},
+  {id:'ad-molho',n:'Molho Verde',c:'Adicional de molho verde',p:3.00}]}
 ];
 /* ====== fim da parte editável ====== */
 
@@ -299,7 +339,7 @@ const tams=it=>it.p&&typeof it.p==='object'?Object.keys(it.p):null;
 const tamOf=it=>{const t=tams(it);return t?(t.includes(SEL[it.id])?SEL[it.id]:t[0]):''};
 const keyOf=(it,t)=>t?it.id+'@'+t:it.id;
 const preco=(it,t)=>t?it.p[t]:it.p;
-const nome=(it,t)=>t?it.n+' ('+t+')':it.n;
+const nome=(it,t)=>(it.c||it.n)+(t?' ('+t+')':'');
 function parse(k){const [id,t='']=String(k).split('@'),it=ITEM[id];if(!it)return null;const ts=tams(it);if(ts?!ts.includes(t):t)return null;return{it,t,p:preco(it,t),n:nome(it,t)}}
 const KEY='cardapio-pastel';
 const S={cart:{},modo:'entrega',pag:'pix',nome:'',rua:'',bairro:'',ref:'',troco:'',obs:''};
@@ -330,7 +370,7 @@ function tick(){const s=status();$('status').classList.toggle('on',s.on);$('st-t
 
 function fill(){
   $('loja').querySelector('img').alt=CONFIG.nome;$('f-nome').textContent=CONFIG.nome;document.title='Cardápio '+CONFIG.nome;
-  $('slogan').textContent=CONFIG.slogan;$('f-slogan').textContent=CONFIG.slogan;$('f-area').textContent=CONFIG.area;
+  $('slogan').textContent=CONFIG.slogan;$('f-slogan').textContent=CONFIG.frase||CONFIG.slogan;$('f-area').textContent=CONFIG.area;
   $('i-tempo').textContent=CONFIG.tempo;$('i-taxa').textContent=fmt(CONFIG.taxaEntrega);$('i-pag').textContent=CONFIG.pagamentos;
   $('aviso').textContent=CONFIG.aviso;$('aviso').hidden=!CONFIG.aviso;
   $('f-wa').href=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp:'https://wa.me/';
@@ -355,9 +395,9 @@ function upItem(id){
   (tams(it)||[]).forEach(x=>{const b=$('q-'+id+'-'+x),q=S.cart[keyOf(it,x)]||0;b.textContent=q;b.hidden=!q});
 }
 function menu(){
-  $('tabs').innerHTML=MENU.map(c=>'<a href="#c-'+c.id+'" data-t="'+c.id+'">'+esc(c.nome)+'</a>').join('');
+  $('tabs').innerHTML=MENU.map(c=>'<a href="#c-'+c.id+'" data-t="'+c.id+'">'+esc(c.aba||c.nome)+'</a>').join('');
   $('secs').innerHTML=MENU.map(c=>'<section class="sec" id="c-'+c.id+'" data-c="'+c.id+'" aria-labelledby="h-'+c.id+'"><div class="shead">'+(c.foto?'<img class="sfoto" src="'+esc(c.foto)+'" alt="'+esc(c.alt||'')+'" width="200" height="200" loading="lazy">':'')+'<div><h2 class="disp" id="h-'+c.id+'">'+esc(c.nome)+'</h2><p class="sub">'+esc(c.sub)+'</p></div></div><div class="items">'+
-    c.itens.map(it=>'<article class="item" data-k="'+esc(norm(it.n+' '+it.d+' '+c.nome))+'"><div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+(it.v?'<span class="veg">Vegetariano</span>':'')+tamsHTML(it)+'</div><div class="side"><span class="price" id="p-'+it.id+'">'+fmt(preco(it,tamOf(it)))+'</span><div id="a-'+it.id+'">'+act(keyOf(it,tamOf(it)),nome(it,tamOf(it)),S.cart[keyOf(it,tamOf(it))]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
+    c.itens.map(it=>'<article class="item" data-k="'+esc(norm(it.n+' '+(it.d||'')+' '+c.nome))+'"><div><h3>'+esc(it.n)+'</h3>'+(it.d?'<p>'+esc(it.d)+'</p>':'')+(it.v?'<span class="veg">Vegetariano</span>':'')+tamsHTML(it)+'</div><div class="side"><span class="price" id="p-'+it.id+'">'+fmt(preco(it,tamOf(it)))+'</span><div id="a-'+it.id+'">'+act(keyOf(it,tamOf(it)),nome(it,tamOf(it)),S.cart[keyOf(it,tamOf(it))]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
 }
 function texto(){
   const T=totals(),ent=S.modo==='entrega',L=['*Pedido – '+CONFIG.nome+'*',''];
