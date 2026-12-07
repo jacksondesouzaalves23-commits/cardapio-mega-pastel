@@ -14,28 +14,28 @@ const CONFIG={
   horario:{0:[18,23],1:[18,23],2:null,3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
   aviso:''
 };
-// p = preço em reais (use ponto: 16.99). Para ter tamanhos, use p:{P:10,M:12,G:14}.
+// p = preço em reais (use ponto: 16.99). f = foto do item (opcional), ex.: f:'fotos/carne.webp'. Para ter tamanhos, use p:{P:10,M:12,G:14}.
 // aba = nome curto na barra de categorias. c = nome no pedido, se for diferente do nome no cardápio.
 const MENU=[
  {id:'salgados',nome:'Pastéis Salgados',aba:'Salgados',sub:'Massa crocante, frita na hora do pedido.',foto:'cat-salgados.webp',alt:'Pastel salgado aberto com recheio',itens:[
-  {id:'carne',n:'Pastel de Carne',p:16.99},
-  {id:'carnequeijo',n:'Carne com Queijo',p:17.99},
-  {id:'carnecheddar',n:'Carne com Cheddar',p:17.99},
-  {id:'carnecatupiry',n:'Carne com Catupiry',p:17.99},
-  {id:'carneovo',n:'Carne com Ovo',p:15.90},
-  {id:'carnebacon',n:'Carne com Bacon',p:16.99},
-  {id:'frango',n:'Pastel de Frango',p:15.00},
-  {id:'frangoqueijo',n:'Frango com Queijo',p:16.99},
-  {id:'frangocheddar',n:'Frango com Cheddar',p:17.00},
-  {id:'frangocatupiry',n:'Frango com Catupiry',p:16.00},
-  {id:'frangoovo',n:'Frango com Ovo',p:15.99},
-  {id:'frangobacon',n:'Frango com Bacon',p:17.99},
-  {id:'queijo',n:'Pastel de Queijo',p:16.90},
-  {id:'queijocalabresa',n:'Queijo com Calabresa',p:17.90},
-  {id:'queijocatupiry',n:'Queijo com Catupiry',p:17.00},
-  {id:'queijocheddar',n:'Queijo com Cheddar',p:17.90},
-  {id:'calabresa',n:'Pastel de Calabresa',p:16.00},
-  {id:'calabresaqueijo',n:'Calabresa com Queijo',p:17.00},
+  {id:'carne',f:'fotos/carne.webp',n:'Pastel de Carne',p:16.99},
+  {id:'carnequeijo',f:'fotos/carnequeijo.webp',n:'Carne com Queijo',p:17.99},
+  {id:'carnecheddar',f:'fotos/carnecheddar.webp',n:'Carne com Cheddar',p:17.99},
+  {id:'carnecatupiry',f:'fotos/carnecatupiry.webp',n:'Carne com Catupiry',p:17.99},
+  {id:'carneovo',f:'fotos/carneovo.webp',n:'Carne com Ovo',p:15.90},
+  {id:'carnebacon',f:'fotos/carnebacon.webp',n:'Carne com Bacon',p:16.99},
+  {id:'frango',f:'fotos/frango.webp',n:'Pastel de Frango',p:15.00},
+  {id:'frangoqueijo',f:'fotos/frangoqueijo.webp',n:'Frango com Queijo',p:16.99},
+  {id:'frangocheddar',f:'fotos/frangocheddar.webp',n:'Frango com Cheddar',p:17.00},
+  {id:'frangocatupiry',f:'fotos/frangocatupiry.webp',n:'Frango com Catupiry',p:16.00},
+  {id:'frangoovo',f:'fotos/frangoovo.webp',n:'Frango com Ovo',p:15.99},
+  {id:'frangobacon',f:'fotos/frangobacon.webp',n:'Frango com Bacon',p:17.99},
+  {id:'queijo',f:'fotos/queijo.webp',n:'Pastel de Queijo',p:16.90},
+  {id:'queijocalabresa',f:'fotos/queijocalabresa.webp',n:'Queijo com Calabresa',p:17.90},
+  {id:'queijocatupiry',f:'fotos/queijocatupiry.webp',n:'Queijo com Catupiry',p:17.00},
+  {id:'queijocheddar',f:'fotos/queijocheddar.webp',n:'Queijo com Cheddar',p:17.90},
+  {id:'calabresa',f:'fotos/calabresa.webp',n:'Pastel de Calabresa',p:16.00},
+  {id:'calabresaqueijo',f:'fotos/calabresaqueijo.webp',n:'Calabresa com Queijo',p:17.00},
   {id:'calabresacheddar',n:'Calabresa com Queijo Cheddar',p:17.00},
   {id:'calabresacatupiry',n:'Calabresa com Catupiry Cheddar',p:18.00}]},
  {id:'casa',nome:'Pastéis da Casa',aba:'Da Casa',sub:'As receitas que levam o nome da casa.',foto:'cat-casa.webp',alt:'Pastel da casa aberto com recheio caprichado',itens:[
@@ -156,7 +156,7 @@ function upItem(id){
 function menu(){
   $('tabs').innerHTML=MENU.map(c=>'<a href="#c-'+c.id+'" data-t="'+c.id+'">'+esc(c.aba||c.nome)+'</a>').join('');
   $('secs').innerHTML=MENU.map(c=>'<section class="sec" id="c-'+c.id+'" data-c="'+c.id+'" aria-labelledby="h-'+c.id+'"><div class="shead">'+(c.foto?'<img class="sfoto" src="'+esc(c.foto)+'" alt="'+esc(c.alt||'')+'" width="200" height="200" loading="lazy">':'')+'<div><h2 class="disp" id="h-'+c.id+'">'+esc(c.nome)+'</h2><p class="sub">'+esc(c.sub)+'</p></div></div><div class="items">'+
-    c.itens.map(it=>'<article class="item" data-k="'+esc(norm(it.n+' '+(it.d||'')+' '+c.nome))+'"><div><h3>'+esc(it.n)+'</h3>'+(it.d?'<p>'+esc(it.d)+'</p>':'')+(it.v?'<span class="veg">Vegetariano</span>':'')+tamsHTML(it)+'</div><div class="side"><span class="price" id="p-'+it.id+'">'+fmt(preco(it,tamOf(it)))+'</span><div id="a-'+it.id+'">'+act(keyOf(it,tamOf(it)),nome(it,tamOf(it)),S.cart[keyOf(it,tamOf(it))]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
+    c.itens.map(it=>'<article class="item'+(it.f?' cf':'')+'" data-k="'+esc(norm(it.n+' '+(it.d||'')+' '+c.nome))+'">'+(it.f?'<img class="ifoto" src="'+esc(it.f)+'" alt="" width="144" height="144" loading="lazy" decoding="async">':'')+'<div><h3>'+esc(it.n)+'</h3>'+(it.d?'<p>'+esc(it.d)+'</p>':'')+(it.v?'<span class="veg">Vegetariano</span>':'')+tamsHTML(it)+'</div><div class="side"><span class="price" id="p-'+it.id+'">'+fmt(preco(it,tamOf(it)))+'</span><div id="a-'+it.id+'">'+act(keyOf(it,tamOf(it)),nome(it,tamOf(it)),S.cart[keyOf(it,tamOf(it))]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
 }
 function texto(){
   const T=totals(),ent=S.modo==='entrega',L=['*Pedido – '+CONFIG.nome+'*',''];
