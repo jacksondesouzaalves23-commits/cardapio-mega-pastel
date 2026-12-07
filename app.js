@@ -7,8 +7,8 @@ const CONFIG={
   whatsapp:'5548988335054',            // só números, com 55 + DDD. Ex.: '5511912345678'. Vazio = o cliente escolhe o contato
   telefone:'',            // como aparece no rodapé. Ex.: '(11) 91234-5678'
   instagram:'',           // sem @. Ex.: 'pasteldourado'
-  taxaEntrega:1,
-  tempo:'40 a 60 min',
+  taxaEntrega:0,
+  tempo:'30 a 40 min',
   pagamentos:'Pix, cartão ou dinheiro',
   area:'Entregamos em até 5 km da loja.',
   horario:{0:[18,23],1:[18,23],2:null,3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
@@ -90,6 +90,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const fmt=v=>BRL.format(v);
+const taxa=v=>v?fmt(v):'Grátis';
 const ITEM={};MENU.forEach(c=>c.itens.forEach(it=>{ITEM[it.id]=it}));
 const SEL={};
 const tams=it=>it.p&&typeof it.p==='object'?Object.keys(it.p):null;
@@ -128,7 +129,7 @@ function tick(){const s=status();$('status').classList.toggle('on',s.on);$('st-t
 function fill(){
   $('loja').querySelector('img').alt=CONFIG.nome;$('f-nome').textContent=CONFIG.nome;document.title='Cardápio '+CONFIG.nome;
   $('slogan').textContent=CONFIG.slogan;$('f-slogan').textContent=CONFIG.frase||CONFIG.slogan;$('f-area').textContent=CONFIG.area;
-  $('i-tempo').textContent=CONFIG.tempo;$('i-taxa').textContent=fmt(CONFIG.taxaEntrega);$('i-pag').textContent=CONFIG.pagamentos;
+  $('i-tempo').textContent=CONFIG.tempo;$('i-taxa').textContent=taxa(CONFIG.taxaEntrega);$('i-pag').textContent=CONFIG.pagamentos;
   $('aviso').textContent=CONFIG.aviso;$('aviso').hidden=!CONFIG.aviso;
   $('f-wa').href=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp:'https://wa.me/';
   $('f-fone').textContent=CONFIG.telefone?'WhatsApp: '+CONFIG.telefone:'';$('f-fone').hidden=!CONFIG.telefone;
@@ -164,7 +165,7 @@ function texto(){
     if(ls.length)L.push('*'+c.nome+'*',...ls,'');
   });
   L.push('Subtotal: '+fmt(T.sub));
-  if(ent)L.push('Entrega: '+fmt(T.ent));
+  if(ent)L.push('Entrega: '+taxa(T.ent));
   L.push('*Total: '+fmt(T.tot)+'*','',ent?'*Entrega*':'*Vou retirar no local*','Nome: '+S.nome.trim());
   if(ent){L.push('Endereço: '+S.rua.trim()+(S.bairro.trim()?', '+S.bairro.trim():''));if(S.ref.trim())L.push('Referência: '+S.ref.trim())}
   let p=PAG[S.pag];if(S.pag==='dinheiro')p+=S.troco.trim()?' (troco para '+fmt(troco())+')':' (sem troco)';
@@ -177,7 +178,7 @@ function cart(){
   const T=totals(),open=cartEl.classList.contains('open');
   $('clist').innerHTML=T.L.map(x=>'<li><span class="cn">'+esc(x.n)+'</span>'+act(x.k,x.n,x.q,'c')+'<span class="ct">'+fmt(x.q*x.p)+'</span></li>').join('');
   $('cempty').hidden=!!T.q;
-  $('t-sub').textContent=fmt(T.sub);$('t-ent-row').hidden=S.modo!=='entrega';$('t-ent').textContent=fmt(T.ent);$('t-tot').textContent=fmt(T.tot);
+  $('t-sub').textContent=fmt(T.sub);$('t-ent-row').hidden=S.modo!=='entrega';$('t-ent').textContent=taxa(T.ent);$('t-tot').textContent=fmt(T.tot);
   $('bar').hidden=!T.q||open;$('b-q').textContent=T.q;$('b-tot').textContent=fmt(T.tot);
   if(T.q)$('e-cart').textContent='';
   link();
