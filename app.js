@@ -4,7 +4,7 @@ const CONFIG={
   nome:'Mega Pastel',
   slogan:'Sabor que conquista!',
   frase:'Qualidade, sabor e muito mais para você!',
-  whatsapp:'5548988335054',            // só números, com 55 + DDD. Ex.: '5511912345678'. Vazio = o cliente escolhe o contato
+  whatsapp:'554896042078',            // só números, com 55 + DDD. Ex.: '5511912345678'. Vazio = o cliente escolhe o contato
   telefone:'',            // como aparece no rodapé. Ex.: '(11) 91234-5678'
   instagram:'',           // sem @. Ex.: 'pasteldourado'
   taxaEntrega:null,       // null = depende do bairro (combina no WhatsApp); 0 = grátis; ou valor fixo, ex.: 5
