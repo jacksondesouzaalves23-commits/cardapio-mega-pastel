@@ -43,11 +43,11 @@ const MENU=[
   {id:'pizza',n:'Pizza',d:'Queijo, presunto, calabresa e orégano.',p:21.90},
   {id:'megasabor',n:'Mega Sabor',d:'Calabresa, carne, queijo e milho.',p:21.90}]},
  {id:'doces',nome:'Pastéis Doces',aba:'Doces',sub:'Para fechar o pedido com sobremesa.',foto:'cat-prestigio.webp',alt:'Pastel de prestígio aberto, com chocolate e coco',itens:[
-  {id:'chocbranco',n:'Chocolate Branco',p:15.00},
-  {id:'chocpreto',n:'Chocolate Preto',p:15.00},
-  {id:'prestigiopreto',n:'Prestígio',d:'Chocolate preto e coco.',c:'Prestígio (preto e coco)',p:15.00},
-  {id:'prestigiobranco',n:'Prestígio Branco',d:'Chocolate branco e coco.',c:'Prestígio (branco e coco)',p:15.00},
-  {id:'shot',n:'Shot',d:'Chocolate preto e amendoim.',c:'Shot (preto e amendoim)',p:15.00}]},
+  {id:'chocbranco',f:'fotos/chocbranco.webp',n:'Chocolate Branco',p:15.00},
+  {id:'chocpreto',f:'fotos/chocpreto.webp',n:'Chocolate Preto',p:15.00},
+  {id:'prestigiopreto',f:'fotos/prestigiopreto.webp',n:'Prestígio',d:'Chocolate preto e coco.',c:'Prestígio (preto e coco)',p:15.00},
+  {id:'prestigiobranco',f:'fotos/prestigiobranco.webp',n:'Prestígio Branco',d:'Chocolate branco e coco.',c:'Prestígio (branco e coco)',p:15.00},
+  {id:'shot',f:'fotos/shot.webp',n:'Shot',d:'Chocolate preto e amendoim.',c:'Shot (preto e amendoim)',p:15.00}]},
  {id:'batatas',nome:'Batatas Fritas',aba:'Batatas',sub:'Porções de 150 g, 500 g e 800 g.',itens:[
   {id:'batata150',f:'fotos/batata150.webp',n:'Batata Frita 150 g',p:10.00},
   {id:'batata500',f:'fotos/batata500.webp',n:'Batata Frita 500 g',p:36.99},
