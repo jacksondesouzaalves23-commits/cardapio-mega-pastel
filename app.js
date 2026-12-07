@@ -36,8 +36,8 @@ const MENU=[
   {id:'queijocheddar',f:'fotos/queijocheddar.webp',n:'Queijo com Cheddar',p:17.90},
   {id:'calabresa',f:'fotos/calabresa.webp',n:'Pastel de Calabresa',p:16.00},
   {id:'calabresaqueijo',f:'fotos/calabresaqueijo.webp',n:'Calabresa com Queijo',p:17.00},
-  {id:'calabresacheddar',n:'Calabresa com Queijo Cheddar',p:17.00},
-  {id:'calabresacatupiry',n:'Calabresa com Catupiry Cheddar',p:18.00}]},
+  {id:'calabresacheddar',f:'fotos/calabresacheddar.webp',n:'Calabresa com Queijo Cheddar',p:17.00},
+  {id:'calabresacatupiry',f:'fotos/calabresacatupiry.webp',n:'Calabresa com Catupiry Cheddar',p:18.00}]},
  {id:'casa',nome:'Pastéis da Casa',aba:'Da Casa',sub:'As receitas que levam o nome da casa.',foto:'cat-casa.webp',alt:'Pastel da casa aberto com recheio caprichado',itens:[
   {id:'mistao',n:'Mistão',d:'Frango, carne, queijo, ovo e catupiry.',p:24.90},
   {id:'pizza',n:'Pizza',d:'Queijo, presunto, calabresa e orégano.',p:21.90},
