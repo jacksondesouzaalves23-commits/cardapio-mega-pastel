@@ -334,8 +334,11 @@ function menu(){
 }
 function texto(){
   const T=totals(),ent=S.modo==='entrega',L=['*Pedido – '+CONFIG.nome+'*',''];
-  T.L.forEach(x=>L.push(x.q+'x '+x.n+' – '+fmt(x.q*x.p)));
-  L.push('','Subtotal: '+fmt(T.sub));
+  MENU.forEach(c=>{
+    const its=c.itens.filter(it=>S.cart[it.id]>0);if(!its.length)return;
+    L.push('*'+c.nome+'*');its.forEach(it=>L.push(S.cart[it.id]+'x '+it.n+' – '+fmt(S.cart[it.id]*it.p)));L.push('');
+  });
+  L.push('Subtotal: '+fmt(T.sub));
   if(ent)L.push('Entrega: '+fmt(T.ent));
   L.push('*Total: '+fmt(T.tot)+'*','',ent?'*Entrega*':'*Vou retirar no local*','Nome: '+S.nome.trim());
   if(ent){L.push('Endereço: '+S.rua.trim()+(S.bairro.trim()?', '+S.bairro.trim():''));if(S.ref.trim())L.push('Referência: '+S.ref.trim())}
