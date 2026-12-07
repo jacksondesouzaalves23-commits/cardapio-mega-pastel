@@ -69,11 +69,20 @@ main{padding-top:20px;padding-bottom:120px}
 .item h3{margin:0;font-size:17px;line-height:1.3;font-weight:800}
 .item p{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
 .veg{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);font-size:13px;font-weight:700}
+.tams{display:grid;width:max-content;grid-auto-flow:column;grid-auto-columns:50px;gap:3px;margin-top:10px;padding:3px;border-radius:12px;background:var(--line)}
+.tams label{position:relative;display:block}
+.tams input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tams span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;color:var(--mute);font-weight:800;font-size:15px;cursor:pointer;transition:background-color .15s,color .15s}
+.tams label:hover span{color:var(--ink)}
+.tams input:checked+span{background:var(--field);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.tams input:focus-visible+span{outline:3px solid var(--ink);outline-offset:1px}
+.tq{position:absolute;top:-6px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:var(--ctaink);font-size:11px;font-weight:800;line-height:19px;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
+.tq[hidden]{display:none}
 .side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px}
 .price{font-weight:800;font-size:17px;white-space:nowrap}
-.add{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.add{min-width:112px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .add:hover{background:var(--red);border-color:var(--red);color:var(--ctaink)}
-.step{display:inline-flex;align-items:center;border-radius:999px;background:var(--red);color:var(--ctaink)}
+.step{display:inline-flex;align-items:center;justify-content:space-between;min-width:112px;border-radius:999px;background:var(--red);color:var(--ctaink)}
 .step button{width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ctaink);font-size:22px;font-weight:800;line-height:1;cursor:pointer}
 .step button:hover{background:rgba(0,0,0,.15)}
 .step output{min-width:20px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
@@ -244,30 +253,31 @@ const CONFIG={
   horario:{0:[18,23],1:null,2:[18,23],3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
   aviso:'Cardápio de exemplo: sabores e preços são provisórios.'
 };
+// p:1 = preço único; p:{P:8,M:10,G:12} = preço de cada tamanho (o cliente escolhe P, M ou G)
 const MENU=[
  {id:'salgados',nome:'Salgados',sub:'Massa fininha e crocante, frita na hora do pedido.',foto:'cat-salgados.webp',alt:'Pastel salgado aberto com recheio',itens:[
-  {id:'carne',n:'Carne',d:'Carne moída temperada com cebola, azeitona e cheiro-verde.',p:1},
-  {id:'queijo',n:'Queijo',d:'Muçarela derretida, daquela que puxa.',p:1,v:1},
-  {id:'frango',n:'Frango com requeijão',d:'Frango desfiado temperado e requeijão cremoso.',p:1},
-  {id:'pizza',n:'Pizza',d:'Muçarela, presunto, tomate e orégano.',p:1},
-  {id:'calabresa',n:'Calabresa com queijo',d:'Calabresa acebolada e muçarela.',p:1},
-  {id:'carnequeijo',n:'Carne com queijo',d:'O clássico de carne com muçarela.',p:1},
-  {id:'palmito',n:'Palmito',d:'Palmito refogado com tomate e cheiro-verde.',p:1,v:1},
-  {id:'milho',n:'Milho com queijo',d:'Milho verde e muçarela.',p:1,v:1}]},
- {id:'especiais',nome:'Especiais',sub:'Pastel grande, recheio caprichado.',foto:'cat-especiais.webp',alt:'Pastel especial aberto com recheio caprichado',itens:[
-  {id:'carneseca',n:'Carne seca com queijo coalho',d:'Carne seca desfiada, cebola roxa e queijo coalho.',p:1},
-  {id:'camarao',n:'Camarão com requeijão',d:'Camarão refogado no alho com requeijão cremoso.',p:1},
-  {id:'costela',n:'Costela com barbecue',d:'Costela desfiada no molho barbecue com muçarela.',p:1},
-  {id:'quatroqueijos',n:'Quatro queijos',d:'Muçarela, provolone, parmesão e requeijão.',p:1,v:1}]},
+  {id:'carne',n:'Carne',d:'Carne moída temperada com cebola, azeitona e cheiro-verde.',p:{P:1,M:1,G:1}},
+  {id:'queijo',n:'Queijo',d:'Muçarela derretida, daquela que puxa.',p:{P:1,M:1,G:1},v:1},
+  {id:'frango',n:'Frango com requeijão',d:'Frango desfiado temperado e requeijão cremoso.',p:{P:1,M:1,G:1}},
+  {id:'pizza',n:'Pizza',d:'Muçarela, presunto, tomate e orégano.',p:{P:1,M:1,G:1}},
+  {id:'calabresa',n:'Calabresa com queijo',d:'Calabresa acebolada e muçarela.',p:{P:1,M:1,G:1}},
+  {id:'carnequeijo',n:'Carne com queijo',d:'O clássico de carne com muçarela.',p:{P:1,M:1,G:1}},
+  {id:'palmito',n:'Palmito',d:'Palmito refogado com tomate e cheiro-verde.',p:{P:1,M:1,G:1},v:1},
+  {id:'milho',n:'Milho com queijo',d:'Milho verde e muçarela.',p:{P:1,M:1,G:1},v:1}]},
+ {id:'especiais',nome:'Especiais',sub:'Recheios caprichados, com ingredientes especiais.',foto:'cat-especiais.webp',alt:'Pastel especial aberto com recheio caprichado',itens:[
+  {id:'carneseca',n:'Carne seca com queijo coalho',d:'Carne seca desfiada, cebola roxa e queijo coalho.',p:{P:1,M:1,G:1}},
+  {id:'camarao',n:'Camarão com requeijão',d:'Camarão refogado no alho com requeijão cremoso.',p:{P:1,M:1,G:1}},
+  {id:'costela',n:'Costela com barbecue',d:'Costela desfiada no molho barbecue com muçarela.',p:{P:1,M:1,G:1}},
+  {id:'quatroqueijos',n:'Quatro queijos',d:'Muçarela, provolone, parmesão e requeijão.',p:{P:1,M:1,G:1},v:1}]},
  {id:'doces',nome:'Doces',sub:'Pra sobremesa, com recheio bem cremoso.',foto:'cat-doces.webp',alt:'Pastel doce aberto com recheio cremoso',itens:[
-  {id:'chocolate',n:'Chocolate',d:'Chocolate ao leite cremoso.',p:1,v:1},
-  {id:'brigadeiro',n:'Brigadeiro',d:'Brigadeiro de colher com granulado.',p:1,v:1},
-  {id:'romeu',n:'Romeu e Julieta',d:'Goiabada cascão com queijo minas.',p:1,v:1},
-  {id:'banana',n:'Banana com canela',d:'Banana, açúcar e canela.',p:1,v:1},
-  {id:'docedeleite',n:'Doce de leite',d:'Doce de leite cremoso.',p:1,v:1},
-  {id:'chocococo',n:'Chocolate com coco',d:'Chocolate ao leite e coco ralado.',p:1,v:1},
-  {id:'avela',n:'Creme de avelã com morango',d:'Creme de avelã e morango fresco.',p:1,v:1},
-  {id:'branco',n:'Chocolate branco com morango',d:'Chocolate branco cremoso e morango fresco.',p:1,v:1}]},
+  {id:'chocolate',n:'Chocolate',d:'Chocolate ao leite cremoso.',p:{P:1,M:1,G:1},v:1},
+  {id:'brigadeiro',n:'Brigadeiro',d:'Brigadeiro de colher com granulado.',p:{P:1,M:1,G:1},v:1},
+  {id:'romeu',n:'Romeu e Julieta',d:'Goiabada cascão com queijo minas.',p:{P:1,M:1,G:1},v:1},
+  {id:'banana',n:'Banana com canela',d:'Banana, açúcar e canela.',p:{P:1,M:1,G:1},v:1},
+  {id:'docedeleite',n:'Doce de leite',d:'Doce de leite cremoso.',p:{P:1,M:1,G:1},v:1},
+  {id:'chocococo',n:'Chocolate com coco',d:'Chocolate ao leite e coco ralado.',p:{P:1,M:1,G:1},v:1},
+  {id:'avela',n:'Creme de avelã com morango',d:'Creme de avelã e morango fresco.',p:{P:1,M:1,G:1},v:1},
+  {id:'branco',n:'Chocolate branco com morango',d:'Chocolate branco cremoso e morango fresco.',p:{P:1,M:1,G:1},v:1}]},
  {id:'bebidas',nome:'Bebidas',sub:'Bem geladas. O sabor do refri ou do suco, escreva nas observações.',itens:[
   {id:'caldo',n:'Caldo de cana 500 ml',d:'Puro ou com limão.',p:1},
   {id:'lata',n:'Refrigerante lata 350 ml',d:'Cola, guaraná ou laranja.',p:1},
@@ -284,6 +294,13 @@ const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const fmt=v=>BRL.format(v);
 const ITEM={};MENU.forEach(c=>c.itens.forEach(it=>{ITEM[it.id]=it}));
+const SEL={};
+const tams=it=>it.p&&typeof it.p==='object'?Object.keys(it.p):null;
+const tamOf=it=>{const t=tams(it);return t?(t.includes(SEL[it.id])?SEL[it.id]:t[0]):''};
+const keyOf=(it,t)=>t?it.id+'@'+t:it.id;
+const preco=(it,t)=>t?it.p[t]:it.p;
+const nome=(it,t)=>t?it.n+' ('+t+')':it.n;
+function parse(k){const [id,t='']=String(k).split('@'),it=ITEM[id];if(!it)return null;const ts=tams(it);if(ts?!ts.includes(t):t)return null;return{it,t,p:preco(it,t),n:nome(it,t)}}
 const KEY='cardapio-pastel';
 const S={cart:{},modo:'entrega',pag:'pix',nome:'',rua:'',bairro:'',ref:'',troco:'',obs:''};
 const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
@@ -297,7 +314,7 @@ const f=$('f'),cartEl=$('cart');
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function totals(){
-  const L=Object.keys(S.cart).filter(id=>ITEM[id]&&S.cart[id]>0).map(id=>Object.assign({},ITEM[id],{q:S.cart[id]}));
+  const L=Object.keys(S.cart).map(k=>{const x=parse(k);return x&&S.cart[k]>0?Object.assign(x,{k,q:S.cart[k]}):null}).filter(Boolean);
   const q=L.reduce((a,x)=>a+x.q,0),sub=L.reduce((a,x)=>a+x.q*x.p,0),ent=S.modo==='entrega'&&q?CONFIG.taxaEntrega:0;
   return{L,q,sub,ent,tot:sub+ent};
 }
@@ -322,21 +339,32 @@ function fill(){
   const hoje=new Date().getDay();
   $('hours').innerHTML=ORDEM.map(w=>{const r=CONFIG.horario[w];return '<li class="'+(w===hoje?'hoje':'')+'"><span>'+DIAS[w][0].toUpperCase()+DIAS[w].slice(1)+(w===hoje?' (hoje)':'')+'</span><span>'+(r?hh(r[0])+' às '+hh(r[1]):'Fechado')+'</span></li>'}).join('');
 }
-function act(it,q,z){
-  const n=esc(it.n);
-  return q?'<div class="step"><button type="button" data-op="-" data-id="'+it.id+'" data-z="'+z+'" aria-label="Tirar um '+n+'">−</button><output>'+q+'</output><button type="button" data-op="+" data-id="'+it.id+'" data-z="'+z+'" aria-label="Mais um '+n+'">+</button></div>'
-   :'<button type="button" class="add" data-op="+" data-id="'+it.id+'" data-z="'+z+'" aria-label="Adicionar '+n+'">Adicionar</button>';
+function act(k,nm,q,z){
+  const n=esc(nm);
+  return q?'<div class="step"><button type="button" data-op="-" data-id="'+k+'" data-z="'+z+'" aria-label="Tirar um '+n+'">−</button><output>'+q+'</output><button type="button" data-op="+" data-id="'+k+'" data-z="'+z+'" aria-label="Mais um '+n+'">+</button></div>'
+   :'<button type="button" class="add" data-op="+" data-id="'+k+'" data-z="'+z+'" aria-label="Adicionar '+n+'">Adicionar</button>';
+}
+function tamsHTML(it){
+  const ts=tams(it);if(!ts)return '';const t=tamOf(it);
+  return '<div class="tams" role="radiogroup" aria-label="Tamanho do pastel de '+esc(it.n)+'">'+ts.map(x=>{const q=S.cart[keyOf(it,x)]||0;
+    return '<label><input type="radio" name="t-'+it.id+'" value="'+x+'" data-it="'+it.id+'"'+(x===t?' checked':'')+'><span>'+x+'</span><b class="tq" id="q-'+it.id+'-'+x+'" aria-hidden="true"'+(q?'':' hidden')+'>'+q+'</b></label>'}).join('')+'</div>';
+}
+function upItem(id){
+  const it=ITEM[id],t=tamOf(it),k=keyOf(it,t);
+  $('a-'+id).innerHTML=act(k,nome(it,t),S.cart[k]||0,'m');$('p-'+id).textContent=fmt(preco(it,t));
+  (tams(it)||[]).forEach(x=>{const b=$('q-'+id+'-'+x),q=S.cart[keyOf(it,x)]||0;b.textContent=q;b.hidden=!q});
 }
 function menu(){
   $('tabs').innerHTML=MENU.map(c=>'<a href="#c-'+c.id+'" data-t="'+c.id+'">'+esc(c.nome)+'</a>').join('');
   $('secs').innerHTML=MENU.map(c=>'<section class="sec" id="c-'+c.id+'" data-c="'+c.id+'" aria-labelledby="h-'+c.id+'"><div class="shead">'+(c.foto?'<img class="sfoto" src="'+esc(c.foto)+'" alt="'+esc(c.alt||'')+'" width="200" height="200" loading="lazy">':'')+'<div><h2 class="disp" id="h-'+c.id+'">'+esc(c.nome)+'</h2><p class="sub">'+esc(c.sub)+'</p></div></div><div class="items">'+
-    c.itens.map(it=>'<article class="item" data-k="'+esc(norm(it.n+' '+it.d+' '+c.nome))+'"><div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+(it.v?'<span class="veg">Vegetariano</span>':'')+'</div><div class="side"><span class="price">'+fmt(it.p)+'</span><div id="a-'+it.id+'">'+act(it,S.cart[it.id]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
+    c.itens.map(it=>'<article class="item" data-k="'+esc(norm(it.n+' '+it.d+' '+c.nome))+'"><div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+(it.v?'<span class="veg">Vegetariano</span>':'')+tamsHTML(it)+'</div><div class="side"><span class="price" id="p-'+it.id+'">'+fmt(preco(it,tamOf(it)))+'</span><div id="a-'+it.id+'">'+act(keyOf(it,tamOf(it)),nome(it,tamOf(it)),S.cart[keyOf(it,tamOf(it))]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
 }
 function texto(){
   const T=totals(),ent=S.modo==='entrega',L=['*Pedido – '+CONFIG.nome+'*',''];
   MENU.forEach(c=>{
-    const its=c.itens.filter(it=>S.cart[it.id]>0);if(!its.length)return;
-    L.push('*'+c.nome+'*');its.forEach(it=>L.push(S.cart[it.id]+'x '+it.n+' – '+fmt(S.cart[it.id]*it.p)));L.push('');
+    const ls=[];
+    c.itens.forEach(it=>(tams(it)||['']).forEach(t=>{const q=S.cart[keyOf(it,t)];if(q>0)ls.push(q+'x '+nome(it,t)+' – '+fmt(q*preco(it,t)))}));
+    if(ls.length)L.push('*'+c.nome+'*',...ls,'');
   });
   L.push('Subtotal: '+fmt(T.sub));
   if(ent)L.push('Entrega: '+fmt(T.ent));
@@ -350,7 +378,7 @@ function texto(){
 function link(){$('send').href=(CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp:'https://wa.me/')+'?text='+encodeURIComponent(texto())}
 function cart(){
   const T=totals(),open=cartEl.classList.contains('open');
-  $('clist').innerHTML=T.L.map(x=>'<li><span class="cn">'+esc(x.n)+'</span>'+act(x,x.q,'c')+'<span class="ct">'+fmt(x.q*x.p)+'</span></li>').join('');
+  $('clist').innerHTML=T.L.map(x=>'<li><span class="cn">'+esc(x.n)+'</span>'+act(x.k,x.n,x.q,'c')+'<span class="ct">'+fmt(x.q*x.p)+'</span></li>').join('');
   $('cempty').hidden=!!T.q;
   $('t-sub').textContent=fmt(T.sub);$('t-ent-row').hidden=S.modo!=='entrega';$('t-ent').textContent=fmt(T.ent);$('t-tot').textContent=fmt(T.tot);
   $('bar').hidden=!T.q||open;$('b-q').textContent=T.q;$('b-tot').textContent=fmt(T.tot);
@@ -363,9 +391,10 @@ function modes(){
   $('pag-hint').textContent=S.pag==='pix'?'A chave Pix vai na confirmação do pedido.':S.pag==='cartao'?(ent?'O entregador leva a maquininha. Crédito ou débito.':'Pague no balcão, crédito ou débito.'):'';
 }
 function setQty(id,d,src){
+  const x=parse(id);if(!x)return;
   const q=Math.max(0,Math.min(99,(S.cart[id]||0)+d));
   if(q)S.cart[id]=q;else delete S.cart[id];
-  $('a-'+id).innerHTML=act(ITEM[id],q,'m');
+  upItem(x.it.id);
   cart();save();$('sent').textContent='';
   const z=src.dataset.z,sel='[data-z="'+z+'"][data-id="'+id+'"]';
   const t=document.querySelector(sel+'[data-op="'+src.dataset.op+'"]')||document.querySelector(sel);
@@ -392,6 +421,7 @@ function setTab(id){
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b)setQty(b.dataset.id,b.dataset.op==='+'?1:-1,b)});
+$('secs').addEventListener('change',e=>{const r=e.target.closest('input[data-it]');if(!r)return;SEL[r.dataset.it]=r.value;upItem(r.dataset.it)});
 $('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('c-'+a.dataset.t).scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'})});
 $('busca').addEventListener('input',e=>{
   const raw=e.target.value.trim(),q=norm(raw);let n=0;
@@ -418,7 +448,7 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab
 function start(d){
   const saved=Object.assign({},load(),d&&typeof d==='object'?d:{});
   for(const k in S){if(saved[k]!=null&&typeof saved[k]===typeof S[k])S[k]=saved[k]}
-  for(const id in S.cart){if(!ITEM[id]||!(S.cart[id]>0))delete S.cart[id]}
+  for(const id in S.cart){if(!parse(id)||!(S.cart[id]>0))delete S.cart[id]}
   fill();menu();
   f.elements.namedItem('modo').value=S.modo;f.elements.namedItem('pag').value=S.pag;
   ['nome','rua','bairro','ref','troco','obs'].forEach(k=>{$(k).value=S[k]||''});
