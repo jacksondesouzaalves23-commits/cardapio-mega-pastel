@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardápio Mega Pastel</title>
+<meta name="description" content="Cardápio digital: pastéis salgados e doces, pedido direto pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE neighbourhood pastelaria with a showy crest: proud, warm, quick to order on a phone
+   IDEA the shop's own crest: black night, engraved silver capitals, an ornate copper ring and the gold of the fried dough
+   PICTURE the Mega Pastel crest itself, large on the black band over a faint copper halo
+   COLOUR black band and footer, white ground, the crest's copper for every order action, silver grey for small hero text
+   TYPE Cinzel (the crest's engraved capitals) for the boards, Cormorant Garamond for the hero and footer text, Figtree for the menu and order form
+   LAYOUT laptop: black band with the crest left and slogan, status, delivery facts right; then menu left and sticky order panel right; phone: crest beside the slogan, then status and facts, tabs, menu, orange order bar opening a sheet */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#151515,#f2f2f2);--mute:light-dark(#5c5c5c,#ababab);--line:light-dark(#ececec,#262626);--sun:#050505;--sunink:#f4f4f4;--chrome:#c3c8cf;--red:#cf9273;--redhov:#dfa98c;--ctaink:#121212;--redtx:light-dark(#b8260f,#ff8a6e);--panel:light-dark(#fafafa,#151515);--field:light-dark(#fff,#0a0a0a);--ok:light-dark(#137a43,#62d394)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-block:clamp(24px,4vw,48px)}
+.band,.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hgrid,.navin,.wrap,.fin{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.disp{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:700;letter-spacing:.01em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:radial-gradient(42% 70% at 24% 50%,#2b201c 0%,#111115 55%,#060607 100%);color:var(--sunink)}
+.hgrid{display:grid;grid-template-columns:clamp(220px,30vw,360px) minmax(0,1fr);grid-template-areas:"logo txt";align-items:center;column-gap:clamp(24px,5vw,72px)}
+.logo{grid-area:logo;margin:0}
+.logo img{display:block;width:100%;height:auto}
+.txt{grid-area:txt;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.slogan{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:.02em;color:#ecebe8;background:linear-gradient(180deg,#fff 0%,#e6e4e0 44%,#a7a49f 54%,#f2f0ec 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-wrap:balance}
+.status{margin:0;display:flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(207,146,115,.55);border-radius:999px;background:rgba(207,146,115,.08);color:#f3efe9;font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;white-space:nowrap}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--chrome)}
+.status.on i{background:#6ee49a;box-shadow:0 0 0 4px rgba(110,228,154,.2)}
+.info{display:flex;flex-wrap:wrap;gap:10px 44px;margin:8px 0 0;padding-top:18px;border-top:1px solid rgba(207,146,115,.35)}
+.info div{display:grid}
+.info dt{font:italic 500 17px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--chrome)}
+.info dd{margin:2px 0 0;font:600 16px/1.3 Cinzel,Georgia,serif;letter-spacing:.03em;color:#f3efe9;white-space:nowrap}
+@media(max-width:759px){.hgrid{grid-template-columns:clamp(118px,36vw,170px) minmax(0,1fr);grid-template-areas:"logo slogan" "status status" "info info";column-gap:16px;row-gap:14px}.txt{display:contents}.slogan{grid-area:slogan;font-size:clamp(19px,5.4vw,26px)}.status{grid-area:status;justify-self:start}.info{grid-area:info;gap:10px 22px;margin:0;padding-top:14px}.info dd{white-space:normal;font-size:15px}}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:12px;padding-block:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800}
+.tabs a:hover{background:var(--line)}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+main{padding-top:20px;padding-bottom:120px}
+.wrap{display:grid;gap:28px 40px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.busca{position:relative;flex:1 1 260px;max-width:420px}
+.busca input{width:100%;min-height:46px;padding:10px 14px 10px 42px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;background:var(--field);font-size:16px}
+.busca svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2.4;stroke-linecap:round}
+.aviso{margin:0;color:var(--mute);font-size:14px}
+.sec{scroll-margin-top:80px}
+.shead{display:flex;align-items:center;gap:16px;margin:30px 0 4px}
+.sec h2{margin:0 0 2px;font-size:clamp(28px,3.4vw,34px);line-height:1.05}
+.shead .sub{margin:0}
+.sfoto{flex:none;width:100px;height:100px;border-radius:22px;object-fit:cover;box-shadow:0 6px 14px rgba(60,25,0,.22)}
+@media(max-width:600px){.sfoto{width:76px;height:76px;border-radius:18px}}
+.sub{margin:0 0 4px;color:var(--mute)}
+.items{display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item[hidden]{display:none}
+.item h3{margin:0;font-size:17px;line-height:1.3;font-weight:800}
+.item p{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.veg{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);font-size:13px;font-weight:700}
+.side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px}
+.price{font-weight:800;font-size:17px;white-space:nowrap}
+.add{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.add:hover{background:var(--red);border-color:var(--red);color:var(--ctaink)}
+.step{display:inline-flex;align-items:center;border-radius:999px;background:var(--red);color:var(--ctaink)}
+.step button{width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ctaink);font-size:22px;font-weight:800;line-height:1;cursor:pointer}
+.step button:hover{background:rgba(0,0,0,.15)}
+.step output{min-width:20px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.vazio{padding:28px 0;color:var(--mute);font-size:17px}
+.cart{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart h2{margin:0;font-size:28px;line-height:1.05}
+.cart h2:focus{outline:none}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--line);font-size:26px;line-height:1;cursor:pointer}
+.cempty{color:var(--mute);margin:10px 0 0}
+.clist{list-style:none;margin:10px 0 0;padding:0}
+.clist li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.4em;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cn{font-weight:700;line-height:1.3}
+.ct{font-weight:800;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+form{margin-top:14px}
+fieldset{border:0;margin:0;padding:0}
+legend,.lg{font-weight:800;font-size:15px;margin:16px 0 6px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--line)}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;margin:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px;font-weight:800;font-size:15px;text-align:center;line-height:1.2;cursor:pointer}
+.seg input:checked+span{background:var(--field);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:1px}
+.fld{display:grid;gap:4px;margin-top:12px}
+.fld[hidden],#end[hidden]{display:none}
+.fld label{font-weight:800;font-size:15px}
+.fld small{font-weight:400;color:var(--mute);font-size:14px}
+.fld input,.fld textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;background:var(--field);font-size:16px}
+.fld textarea{resize:vertical;min-height:72px}
+.fld [aria-invalid=true]{border-color:var(--redtx)}
+.err{color:var(--redtx);font-size:14px;font-weight:700;margin:0}
+.err:empty,.hint:empty,.sent:empty{display:none}
+.hint{margin:6px 0 0;color:var(--mute);font-size:14px}
+.tot{margin:18px 0 0;border-top:2px dashed color-mix(in srgb,var(--ink) 20%,transparent);padding-top:12px}
+.tot div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.tot div[hidden]{display:none}
+.tot dt{color:var(--mute)}
+.tot dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot .big dt,.tot .big dd{color:var(--ink);font-size:20px;font-weight:800}
+.closed{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--line);font-size:14px;font-weight:600}
+.closed[hidden]{display:none}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:14px;padding:0 18px;border-radius:14px;background:var(--red);color:var(--ctaink);font-weight:800;font-size:17px;text-decoration:none;text-align:center}
+.send:hover{background:var(--redhov)}
+.send svg{width:22px;height:22px;flex:none;fill:currentColor}
+.copy{width:100%;min-height:46px;margin-top:8px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:14px;background:transparent;font-weight:700;cursor:pointer}
+.copy:hover{background:var(--line)}
+.sent{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--ok)}
+.shade{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.55)}
+.shade[hidden],.bar[hidden]{display:none}
+.bar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px;border:0;border-radius:16px;background:var(--red);color:var(--ctaink);font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.bar .q{display:inline-grid;place-items:center;min-width:28px;height:28px;margin-right:8px;padding:0 7px;border-radius:999px;background:var(--ctaink);color:var(--red);font-size:15px}
+.foot{background:var(--sun);color:var(--sunink);font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;padding-bottom:calc(clamp(24px,4vw,48px) + 84px)}
+.fin{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
+.fname{margin:0 0 6px;font-size:34px;line-height:1.05;color:var(--red)}
+.foot h2{margin:0 0 8px;font:700 16px/1.2 Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--red)}
+.foot p{margin:0 0 6px}
+.foot a{color:inherit;font-weight:700;text-underline-offset:3px}
+.hours{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-width:280px}
+.hours li{display:flex;justify-content:space-between;gap:16px}
+.hours li.hoje{font-weight:700;color:#fff}
+.hours span:last-child{white-space:nowrap}
+.menu{container-type:inline-size}
+@container (min-width:640px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:720px){.fin{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 380px;align-items:start}main{padding-bottom:64px}.foot{padding-bottom:clamp(24px,4vw,48px)}.cart{position:sticky;top:76px;max-height:calc(100svh - 92px);overflow:auto;overscroll-behavior:contain}.x,.bar{display:none}}
+@media(max-width:999px){.cart{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:92svh;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(102%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}.cart.open{transform:none;visibility:visible;transition:transform .3s ease}}
+@media(prefers-reduced-motion:reduce){.cart,.cart.open{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="band">
+<div class="hgrid">
+<h1 class="logo" id="loja"><img src="mega-logo.webp" alt="Mega Pastel" width="760" height="774" fetchpriority="high"></h1>
+<div class="txt">
+<p class="slogan disp" id="slogan">Pastéis fritos na hora, salgados e doces.</p>
+<p class="status" id="status" role="status"><i></i><span id="st-t">Fechado</span></p>
+<dl class="info">
+<div><dt>Tempo de entrega</dt><dd id="i-tempo"></dd></div>
+<div><dt>Taxa de entrega</dt><dd id="i-taxa"></dd></div>
+<div><dt>Pagamento</dt><dd id="i-pag"></dd></div>
+</dl>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="nav pad" aria-label="Categorias do cardápio"><div class="navin"><div class="tabs" id="tabs"></div></div></nav>
+
+<main class="pad">
+<div class="wrap">
+<div class="menu">
+<div class="tools">
+<div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><label for="busca" class="sr">Buscar sabor</label><input id="busca" type="search" placeholder="Buscar sabor, ex.: frango" autocomplete="off"></div>
+<p class="aviso" id="aviso"></p>
+</div>
+<div id="secs"></div>
+<p class="vazio" id="vazio" hidden></p>
+</div>
+
+<aside class="cart" id="cart" aria-labelledby="ct">
+<div class="chead"><h2 class="disp" id="ct" tabindex="-1">Seu pedido</h2><button type="button" class="x" id="fechar" aria-label="Fechar pedido">×</button></div>
+<p class="cempty" id="cempty">Seu pedido está vazio. Toque em <b>Adicionar</b> nos sabores que quiser.</p>
+<ul class="clist" id="clist"></ul>
+<form id="f" novalidate>
+<fieldset><legend class="sr">Como quer receber</legend>
+<div class="seg">
+<label><input type="radio" name="modo" value="entrega" checked><span>Entrega</span></label>
+<label><input type="radio" name="modo" value="retirada"><span>Retirar no local</span></label>
+</div></fieldset>
+<div class="fld"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" aria-describedby="e-nome"><p class="err" id="e-nome"></p></div>
+<div id="end">
+<div class="fld"><label for="rua">Rua e número</label><input id="rua" name="rua" autocomplete="address-line1" aria-describedby="e-rua"><p class="err" id="e-rua"></p></div>
+<div class="fld"><label for="bairro">Bairro</label><input id="bairro" name="bairro" autocomplete="address-level3" aria-describedby="e-bairro"><p class="err" id="e-bairro"></p></div>
+<div class="fld"><label for="ref">Complemento ou referência <small>(opcional)</small></label><input id="ref" name="ref" placeholder="Ex.: casa azul, apto 12"></div>
+</div>
+<fieldset><legend>Pagamento</legend>
+<div class="seg s3">
+<label><input type="radio" name="pag" value="pix" checked><span>Pix</span></label>
+<label><input type="radio" name="pag" value="cartao"><span>Cartão</span></label>
+<label><input type="radio" name="pag" value="dinheiro"><span>Dinheiro</span></label>
+</div>
+<p class="hint" id="pag-hint"></p>
+</fieldset>
+<div class="fld" id="troco-f" hidden><label for="troco">Troco para quanto? <small>(opcional)</small></label><input id="troco" name="troco" inputmode="decimal" placeholder="Ex.: 50" aria-describedby="e-troco"><p class="err" id="e-troco"></p></div>
+<div class="fld"><label for="obs">Observações <small>(opcional)</small></label><textarea id="obs" name="obs" rows="2" placeholder="Ex.: carne sem azeitona, refri de guaraná"></textarea></div>
+<dl class="tot">
+<div><dt>Subtotal</dt><dd id="t-sub"></dd></div>
+<div id="t-ent-row"><dt>Entrega</dt><dd id="t-ent"></dd></div>
+<div class="big"><dt>Total</dt><dd id="t-tot"></dd></div>
+</dl>
+<p class="err" id="e-cart"></p>
+<p class="closed" id="closed" hidden>Estamos fora do horário agora. Pode mandar o pedido: a gente responde assim que abrir.</p>
+<a class="send" id="send" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.1.9 4 2.5 5.4L5 21l4.3-2.2c.9.3 1.8.4 2.7.4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>Enviar pedido pelo WhatsApp</a>
+<button type="button" class="copy" id="copy">Copiar pedido</button>
+<p class="hint">Abre o WhatsApp com o pedido já escrito. Confira e toque em enviar.</p>
+<p class="sent" id="sent" role="status"></p>
+</form>
+</aside>
+</div>
+</main>
+
+<div class="shade" id="shade" hidden></div>
+<button type="button" class="bar" id="bar" hidden><span><span class="q" id="b-q">0</span>Ver pedido</span><span id="b-tot">R$ 0,00</span></button>
+
+<footer class="foot band">
+<div class="fin">
+<div><p class="fname disp" id="f-nome">Mega Pastel</p><p id="f-slogan"></p><p id="f-area"></p></div>
+<div><h2>Horário</h2><ul class="hours" id="hours"></ul></div>
+<div><h2>Contato</h2><p><a id="f-wa" href="https://wa.me/" target="_blank" rel="noopener">Chamar no WhatsApp</a></p><p id="f-fone"></p><p id="f-ig"></p></div>
+</div>
+</footer>
+
+<script>
+{
+/* ====== EDITE AQUI: dados da pastelaria ====== */
+const CONFIG={
+  nome:'Mega Pastel',
+  slogan:'Pastéis fritos na hora, salgados e doces.',
+  whatsapp:'5548988335054',            // só números, com 55 + DDD. Ex.: '5511912345678'. Vazio = o cliente escolhe o contato
+  telefone:'',            // como aparece no rodapé. Ex.: '(11) 91234-5678'
+  instagram:'',           // sem @. Ex.: 'pasteldourado'
+  taxaEntrega:1,
+  tempo:'40 a 60 min',
+  pagamentos:'Pix, cartão ou dinheiro',
+  area:'Entregamos em até 5 km da loja.',
+  horario:{0:[18,23],1:null,2:[18,23],3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
+  aviso:'Cardápio de exemplo: sabores e preços são provisórios.'
+};
+const MENU=[
+ {id:'salgados',nome:'Salgados',sub:'Massa fininha e crocante, frita na hora do pedido.',foto:'cat-salgados.webp',alt:'Pastel salgado aberto com recheio',itens:[
+  {id:'carne',n:'Carne',d:'Carne moída temperada com cebola, azeitona e cheiro-verde.',p:1},
+  {id:'queijo',n:'Queijo',d:'Muçarela derretida, daquela que puxa.',p:1,v:1},
+  {id:'frango',n:'Frango com requeijão',d:'Frango desfiado temperado e requeijão cremoso.',p:1},
+  {id:'pizza',n:'Pizza',d:'Muçarela, presunto, tomate e orégano.',p:1},
+  {id:'calabresa',n:'Calabresa com queijo',d:'Calabresa acebolada e muçarela.',p:1},
+  {id:'carnequeijo',n:'Carne com queijo',d:'O clássico de carne com muçarela.',p:1},
+  {id:'palmito',n:'Palmito',d:'Palmito refogado com tomate e cheiro-verde.',p:1,v:1},
+  {id:'milho',n:'Milho com queijo',d:'Milho verde e muçarela.',p:1,v:1}]},
+ {id:'especiais',nome:'Especiais',sub:'Pastel grande, recheio caprichado.',foto:'cat-especiais.webp',alt:'Pastel especial aberto com recheio caprichado',itens:[
+  {id:'carneseca',n:'Carne seca com queijo coalho',d:'Carne seca desfiada, cebola roxa e queijo coalho.',p:1},
+  {id:'camarao',n:'Camarão com requeijão',d:'Camarão refogado no alho com requeijão cremoso.',p:1},
+  {id:'costela',n:'Costela com barbecue',d:'Costela desfiada no molho barbecue com muçarela.',p:1},
+  {id:'quatroqueijos',n:'Quatro queijos',d:'Muçarela, provolone, parmesão e requeijão.',p:1,v:1}]},
+ {id:'doces',nome:'Doces',sub:'Pra sobremesa, com recheio bem cremoso.',foto:'cat-doces.webp',alt:'Pastel doce aberto com recheio cremoso',itens:[
+  {id:'chocolate',n:'Chocolate',d:'Chocolate ao leite cremoso.',p:1,v:1},
+  {id:'brigadeiro',n:'Brigadeiro',d:'Brigadeiro de colher com granulado.',p:1,v:1},
+  {id:'romeu',n:'Romeu e Julieta',d:'Goiabada cascão com queijo minas.',p:1,v:1},
+  {id:'banana',n:'Banana com canela',d:'Banana, açúcar e canela.',p:1,v:1},
+  {id:'docedeleite',n:'Doce de leite',d:'Doce de leite cremoso.',p:1,v:1},
+  {id:'chocococo',n:'Chocolate com coco',d:'Chocolate ao leite e coco ralado.',p:1,v:1},
+  {id:'avela',n:'Creme de avelã com morango',d:'Creme de avelã e morango fresco.',p:1,v:1},
+  {id:'branco',n:'Chocolate branco com morango',d:'Chocolate branco cremoso e morango fresco.',p:1,v:1}]},
+ {id:'bebidas',nome:'Bebidas',sub:'Bem geladas. O sabor do refri ou do suco, escreva nas observações.',itens:[
+  {id:'caldo',n:'Caldo de cana 500 ml',d:'Puro ou com limão.',p:1},
+  {id:'lata',n:'Refrigerante lata 350 ml',d:'Cola, guaraná ou laranja.',p:1},
+  {id:'doislitros',n:'Refrigerante 2 litros',d:'Cola ou guaraná.',p:1},
+  {id:'suco',n:'Suco natural 500 ml',d:'Laranja, limão ou maracujá.',p:1},
+  {id:'agua',n:'Água mineral 500 ml',d:'Com ou sem gás.',p:1},
+  {id:'coco',n:'Água de coco 300 ml',d:'Natural, gelada.',p:1}]}
+];
+/* ====== fim da parte editável ====== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const fmt=v=>BRL.format(v);
+const ITEM={};MENU.forEach(c=>c.itens.forEach(it=>{ITEM[it.id]=it}));
+const KEY='cardapio-pastel';
+const S={cart:{},modo:'entrega',pag:'pix',nome:'',rua:'',bairro:'',ref:'',troco:'',obs:''};
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const ORDEM=[1,2,3,4,5,6,0];
+const PAG={pix:'Pix',cartao:'Cartão (maquininha)',dinheiro:'Dinheiro'};
+const hh=h=>h>=24?'meia-noite':h+'h';
+const desk=matchMedia('(min-width:1000px)');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const f=$('f'),cartEl=$('cart');
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function totals(){
+  const L=Object.keys(S.cart).filter(id=>ITEM[id]&&S.cart[id]>0).map(id=>Object.assign({},ITEM[id],{q:S.cart[id]}));
+  const q=L.reduce((a,x)=>a+x.q,0),sub=L.reduce((a,x)=>a+x.q*x.p,0),ent=S.modo==='entrega'&&q?CONFIG.taxaEntrega:0;
+  return{L,q,sub,ent,tot:sub+ent};
+}
+function troco(){let s=String(S.troco).replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const t=parseFloat(s);return isFinite(t)?t:0}
+function status(){
+  const d=new Date(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=CONFIG.horario[w];
+  if(r&&h>=r[0]&&h<r[1])return{on:true,t:'Aberto agora, até '+hh(r[1])};
+  if(r&&h<r[0])return{on:false,t:'Fechado, abre hoje às '+hh(r[0])};
+  for(let i=1;i<=7;i++){const x=(w+i)%7,y=CONFIG.horario[x];if(y)return{on:false,t:'Fechado, abre '+(i===1?'amanhã':DIAS[x])+' às '+hh(y[0])}}
+  return{on:false,t:'Fechado'};
+}
+function tick(){const s=status();$('status').classList.toggle('on',s.on);$('st-t').textContent=s.t;$('closed').hidden=s.on}
+
+function fill(){
+  $('loja').querySelector('img').alt=CONFIG.nome;$('f-nome').textContent=CONFIG.nome;document.title='Cardápio '+CONFIG.nome;
+  $('slogan').textContent=CONFIG.slogan;$('f-slogan').textContent=CONFIG.slogan;$('f-area').textContent=CONFIG.area;
+  $('i-tempo').textContent=CONFIG.tempo;$('i-taxa').textContent=fmt(CONFIG.taxaEntrega);$('i-pag').textContent=CONFIG.pagamentos;
+  $('aviso').textContent=CONFIG.aviso;$('aviso').hidden=!CONFIG.aviso;
+  $('f-wa').href=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp:'https://wa.me/';
+  $('f-fone').textContent=CONFIG.telefone?'WhatsApp: '+CONFIG.telefone:'';$('f-fone').hidden=!CONFIG.telefone;
+  if(CONFIG.instagram){$('f-ig').innerHTML='<a href="https://instagram.com/'+encodeURIComponent(CONFIG.instagram)+'" target="_blank" rel="noopener">@'+esc(CONFIG.instagram)+'</a> no Instagram'}else $('f-ig').hidden=true;
+  const hoje=new Date().getDay();
+  $('hours').innerHTML=ORDEM.map(w=>{const r=CONFIG.horario[w];return '<li class="'+(w===hoje?'hoje':'')+'"><span>'+DIAS[w][0].toUpperCase()+DIAS[w].slice(1)+(w===hoje?' (hoje)':'')+'</span><span>'+(r?hh(r[0])+' às '+hh(r[1]):'Fechado')+'</span></li>'}).join('');
+}
+function act(it,q,z){
+  const n=esc(it.n);
+  return q?'<div class="step"><button type="button" data-op="-" data-id="'+it.id+'" data-z="'+z+'" aria-label="Tirar um '+n+'">−</button><output>'+q+'</output><button type="button" data-op="+" data-id="'+it.id+'" data-z="'+z+'" aria-label="Mais um '+n+'">+</button></div>'
+   :'<button type="button" class="add" data-op="+" data-id="'+it.id+'" data-z="'+z+'" aria-label="Adicionar '+n+'">Adicionar</button>';
+}
+function menu(){
+  $('tabs').innerHTML=MENU.map(c=>'<a href="#c-'+c.id+'" data-t="'+c.id+'">'+esc(c.nome)+'</a>').join('');
+  $('secs').innerHTML=MENU.map(c=>'<section class="sec" id="c-'+c.id+'" data-c="'+c.id+'" aria-labelledby="h-'+c.id+'"><div class="shead">'+(c.foto?'<img class="sfoto" src="'+esc(c.foto)+'" alt="'+esc(c.alt||'')+'" width="200" height="200" loading="lazy">':'')+'<div><h2 class="disp" id="h-'+c.id+'">'+esc(c.nome)+'</h2><p class="sub">'+esc(c.sub)+'</p></div></div><div class="items">'+
+    c.itens.map(it=>'<article class="item" data-k="'+esc(norm(it.n+' '+it.d+' '+c.nome))+'"><div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p>'+(it.v?'<span class="veg">Vegetariano</span>':'')+'</div><div class="side"><span class="price">'+fmt(it.p)+'</span><div id="a-'+it.id+'">'+act(it,S.cart[it.id]||0,'m')+'</div></div></article>').join('')+'</div></section>').join('');
+}
+function texto(){
+  const T=totals(),ent=S.modo==='entrega',L=['*Pedido – '+CONFIG.nome+'*',''];
+  T.L.forEach(x=>L.push(x.q+'x '+x.n+' – '+fmt(x.q*x.p)));
+  L.push('','Subtotal: '+fmt(T.sub));
+  if(ent)L.push('Entrega: '+fmt(T.ent));
+  L.push('*Total: '+fmt(T.tot)+'*','',ent?'*Entrega*':'*Vou retirar no local*','Nome: '+S.nome.trim());
+  if(ent){L.push('Endereço: '+S.rua.trim()+(S.bairro.trim()?', '+S.bairro.trim():''));if(S.ref.trim())L.push('Referência: '+S.ref.trim())}
+  let p=PAG[S.pag];if(S.pag==='dinheiro')p+=S.troco.trim()?' (troco para '+fmt(troco())+')':' (sem troco)';
+  L.push('Pagamento: '+p);
+  if(S.obs.trim())L.push('Obs.: '+S.obs.trim());
+  return L.join('\n');
+}
+function link(){$('send').href=(CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp:'https://wa.me/')+'?text='+encodeURIComponent(texto())}
+function cart(){
+  const T=totals(),open=cartEl.classList.contains('open');
+  $('clist').innerHTML=T.L.map(x=>'<li><span class="cn">'+esc(x.n)+'</span>'+act(x,x.q,'c')+'<span class="ct">'+fmt(x.q*x.p)+'</span></li>').join('');
+  $('cempty').hidden=!!T.q;
+  $('t-sub').textContent=fmt(T.sub);$('t-ent-row').hidden=S.modo!=='entrega';$('t-ent').textContent=fmt(T.ent);$('t-tot').textContent=fmt(T.tot);
+  $('bar').hidden=!T.q||open;$('b-q').textContent=T.q;$('b-tot').textContent=fmt(T.tot);
+  if(T.q)$('e-cart').textContent='';
+  link();
+}
+function modes(){
+  const ent=S.modo==='entrega';
+  $('end').hidden=!ent;$('troco-f').hidden=S.pag!=='dinheiro';
+  $('pag-hint').textContent=S.pag==='pix'?'A chave Pix vai na confirmação do pedido.':S.pag==='cartao'?(ent?'O entregador leva a maquininha. Crédito ou débito.':'Pague no balcão, crédito ou débito.'):'';
+}
+function setQty(id,d,src){
+  const q=Math.max(0,Math.min(99,(S.cart[id]||0)+d));
+  if(q)S.cart[id]=q;else delete S.cart[id];
+  $('a-'+id).innerHTML=act(ITEM[id],q,'m');
+  cart();save();$('sent').textContent='';
+  const z=src.dataset.z,sel='[data-z="'+z+'"][data-id="'+id+'"]';
+  const t=document.querySelector(sel+'[data-op="'+src.dataset.op+'"]')||document.querySelector(sel);
+  if(t)t.focus();else if(z==='c')$('ct').focus();
+}
+function check(){
+  const T=totals(),bad=[];
+  const set=(k,m)=>{const el=$(k);$('e-'+k).textContent=m;if(m){el.setAttribute('aria-invalid','true');bad.push(el)}else el.removeAttribute('aria-invalid')};
+  const ent=S.modo==='entrega';
+  set('nome',S.nome.trim()?'':'Diga seu nome.');
+  set('rua',!ent||S.rua.trim()?'':'Falta a rua e o número.');
+  set('bairro',!ent||S.bairro.trim()?'':'Falta o bairro.');
+  set('troco',S.pag==='dinheiro'&&S.troco.trim()&&troco()<T.tot?'O troco tem que ser para um valor acima de '+fmt(T.tot)+'.':'');
+  $('e-cart').textContent=T.q?'':'Seu pedido está vazio. Adicione pelo menos um item.';
+  if(!T.q){$('ct').focus();return false}
+  if(bad.length){bad[0].focus();return false}
+  return true;
+}
+function openCart(){if(desk.matches)return;cartEl.classList.add('open');$('shade').hidden=false;$('bar').hidden=true;document.body.style.overflow='hidden';setTimeout(()=>$('ct').focus(),60)}
+function closeCart(){if(!cartEl.classList.contains('open'))return;cartEl.classList.remove('open');$('shade').hidden=true;document.body.style.overflow='';cart();if(!$('bar').hidden)$('bar').focus()}
+function setTab(id){
+  const tb=$('tabs');
+  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');tb.scrollTo({left:a.offsetLeft-tb.offsetLeft-8,behavior:reduce.matches?'auto':'smooth'})}else a.removeAttribute('aria-current')});
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b)setQty(b.dataset.id,b.dataset.op==='+'?1:-1,b)});
+$('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('c-'+a.dataset.t).scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'})});
+$('busca').addEventListener('input',e=>{
+  const raw=e.target.value.trim(),q=norm(raw);let n=0;
+  document.querySelectorAll('.sec').forEach(s=>{let k=0;s.querySelectorAll('.item').forEach(it=>{const ok=!q||it.dataset.k.includes(q);it.hidden=!ok;if(ok)k++});s.hidden=!k;n+=k});
+  $('vazio').hidden=!!n;$('vazio').textContent=n?'':'Nenhum sabor encontrado para "'+raw+'".';
+});
+const onField=e=>{
+  const el=e.target;if(!el.name||!(el.name in S))return;
+  S[el.name]=el.value;
+  if(el.getAttribute('aria-invalid')){el.removeAttribute('aria-invalid');const er=$('e-'+el.name);if(er)er.textContent=''}
+  modes();cart();save();$('sent').textContent='';
+};
+f.addEventListener('input',onField);f.addEventListener('change',onField);
+f.addEventListener('submit',e=>e.preventDefault());
+$('send').addEventListener('click',e=>{link();if(!check()){e.preventDefault();return}$('sent').textContent='Abrimos o WhatsApp com o seu pedido. Se não abriu, toque em Copiar pedido e cole na conversa.'});
+$('copy').addEventListener('click',async()=>{if(!check())return;try{await navigator.clipboard.writeText(texto());$('sent').textContent='Pedido copiado. Agora é só colar na conversa do WhatsApp.'}catch(err){$('sent').textContent='Não deu para copiar neste aparelho. Use o botão do WhatsApp.'}});
+$('bar').addEventListener('click',openCart);
+$('fechar').addEventListener('click',closeCart);
+$('shade').addEventListener('click',closeCart);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+desk.addEventListener('change',()=>{if(desk.matches&&cartEl.classList.contains('open')){cartEl.classList.remove('open');$('shade').hidden=true;document.body.style.overflow='';cart()}});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab(e.target.dataset.c)}),{rootMargin:'-80px 0px -70% 0px'});
+
+function start(d){
+  const saved=Object.assign({},load(),d&&typeof d==='object'?d:{});
+  for(const k in S){if(saved[k]!=null&&typeof saved[k]===typeof S[k])S[k]=saved[k]}
+  for(const id in S.cart){if(!ITEM[id]||!(S.cart[id]>0))delete S.cart[id]}
+  fill();menu();
+  f.elements.namedItem('modo').value=S.modo;f.elements.namedItem('pag').value=S.pag;
+  ['nome','rua','bairro','ref','troco','obs'].forEach(k=>{$(k).value=S[k]||''});
+  modes();cart();tick();setTab(MENU[0].id);
+  document.querySelectorAll('.sec').forEach(s=>spy.observe(s));
+  const clock=setInterval(tick,60000);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
