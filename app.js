@@ -48,7 +48,8 @@ const MENU=[
   {id:'prestigiopreto',n:'Prestígio',d:'Chocolate preto e coco.',c:'Prestígio (preto e coco)',p:15.00},
   {id:'prestigiobranco',n:'Prestígio Branco',d:'Chocolate branco e coco.',c:'Prestígio (branco e coco)',p:15.00},
   {id:'shot',n:'Shot',d:'Chocolate preto e amendoim.',c:'Shot (preto e amendoim)',p:15.00}]},
- {id:'batatas',nome:'Batatas Fritas',aba:'Batatas',sub:'Porções de 500 g e 800 g.',itens:[
+ {id:'batatas',nome:'Batatas Fritas',aba:'Batatas',sub:'Porções de 150 g, 500 g e 800 g.',itens:[
+  {id:'batata150',n:'Batata Frita 150 g',p:10.00},
   {id:'batata500',n:'Batata Frita 500 g',p:36.99},
   {id:'batata800',n:'Batata Frita 800 g',p:42.00},
   {id:'batata500cb',n:'Batata 500 g com Queijo, Cheddar e Bacon',p:49.99},
