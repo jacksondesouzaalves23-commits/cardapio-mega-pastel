@@ -11,7 +11,7 @@ const CONFIG={
   tempo:'40 a 60 min',
   pagamentos:'Pix, cartão ou dinheiro',
   area:'Entregamos em até 5 km da loja.',
-  horario:{0:[18,23],1:null,2:[18,23],3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
+  horario:{0:[18,23],1:[18,23],2:null,3:[18,23],4:[18,23],5:[18,23],6:[18,23]}, // 0 = domingo ... 6 = sábado; null = fechado
   aviso:''
 };
 // p = preço em reais (use ponto: 16.99). Para ter tamanhos, use p:{P:10,M:12,G:14}.
