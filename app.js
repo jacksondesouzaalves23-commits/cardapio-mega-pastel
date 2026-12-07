@@ -38,10 +38,10 @@ const MENU=[
   {id:'calabresaqueijo',f:'fotos/calabresaqueijo.webp',n:'Calabresa com Queijo',p:17.00},
   {id:'calabresacheddar',f:'fotos/calabresacheddar.webp',n:'Calabresa com Queijo Cheddar',p:17.00},
   {id:'calabresacatupiry',f:'fotos/calabresacatupiry.webp',n:'Calabresa com Catupiry Cheddar',p:18.00}]},
- {id:'casa',nome:'Pastéis da Casa',aba:'Da Casa',sub:'As receitas que levam o nome da casa.',foto:'cat-casa.webp',alt:'Pastel da casa aberto com recheio caprichado',itens:[
-  {id:'mistao',n:'Mistão',d:'Frango, carne, queijo, ovo e catupiry.',p:24.90},
-  {id:'pizza',n:'Pizza',d:'Queijo, presunto, calabresa e orégano.',p:21.90},
-  {id:'megasabor',n:'Mega Sabor',d:'Calabresa, carne, queijo e milho.',p:21.90}]},
+ {id:'casa',nome:'Pastéis da Casa',aba:'Da Casa',sub:'As receitas que levam o nome da casa.',foto:'cat-casa-mistao.webp',alt:'Pastel Mistão aberto, com frango, carne, ovo e queijo',itens:[
+  {id:'mistao',f:'fotos/mistao.webp',n:'Mistão',d:'Frango, carne, queijo, ovo e catupiry.',p:24.90},
+  {id:'pizza',f:'fotos/pizza.webp',n:'Pizza',d:'Queijo, presunto, calabresa e orégano.',p:21.90},
+  {id:'megasabor',f:'fotos/megasabor.webp',n:'Mega Sabor',d:'Calabresa, carne, queijo e milho.',p:21.90}]},
  {id:'doces',nome:'Pastéis Doces',aba:'Doces',sub:'Para fechar o pedido com sobremesa.',foto:'cat-prestigio.webp',alt:'Pastel de prestígio aberto, com chocolate e coco',itens:[
   {id:'chocbranco',f:'fotos/chocbranco.webp',n:'Chocolate Branco',p:15.00},
   {id:'chocpreto',f:'fotos/chocpreto.webp',n:'Chocolate Preto',p:15.00},
