@@ -7,7 +7,7 @@ const CONFIG={
   whatsapp:'5548988335054',            // só números, com 55 + DDD. Ex.: '5511912345678'. Vazio = o cliente escolhe o contato
   telefone:'',            // como aparece no rodapé. Ex.: '(11) 91234-5678'
   instagram:'',           // sem @. Ex.: 'pasteldourado'
-  taxaEntrega:0,
+  taxaEntrega:null,       // null = depende do bairro (combina no WhatsApp); 0 = grátis; ou valor fixo, ex.: 5
   tempo:'30 a 40 min',
   pagamentos:'Pix, cartão ou dinheiro',
   area:'Entregamos em até 5 km da loja.',
@@ -90,7 +90,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const fmt=v=>BRL.format(v);
-const taxa=v=>v?fmt(v):'Grátis';
+const COMBINAR=()=>CONFIG.taxaEntrega==null;
+const taxa=v=>COMBINAR()?'A combinar':v?fmt(v):'Grátis';
 const ITEM={};MENU.forEach(c=>c.itens.forEach(it=>{ITEM[it.id]=it}));
 const SEL={};
 const tams=it=>it.p&&typeof it.p==='object'?Object.keys(it.p):null;
@@ -113,7 +114,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function totals(){
   const L=Object.keys(S.cart).map(k=>{const x=parse(k);return x&&S.cart[k]>0?Object.assign(x,{k,q:S.cart[k]}):null}).filter(Boolean);
-  const q=L.reduce((a,x)=>a+x.q,0),sub=L.reduce((a,x)=>a+x.q*x.p,0),ent=S.modo==='entrega'&&q?CONFIG.taxaEntrega:0;
+  const q=L.reduce((a,x)=>a+x.q,0),sub=L.reduce((a,x)=>a+x.q*x.p,0),ent=S.modo==='entrega'&&q?(CONFIG.taxaEntrega||0):0;
   return{L,q,sub,ent,tot:sub+ent};
 }
 function troco(){let s=String(S.troco).replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const t=parseFloat(s);return isFinite(t)?t:0}
@@ -129,7 +130,7 @@ function tick(){const s=status();$('status').classList.toggle('on',s.on);$('st-t
 function fill(){
   $('loja').querySelector('img').alt=CONFIG.nome;$('f-nome').textContent=CONFIG.nome;document.title='Cardápio '+CONFIG.nome;
   $('slogan').textContent=CONFIG.slogan;$('f-slogan').textContent=CONFIG.frase||CONFIG.slogan;$('f-area').textContent=CONFIG.area;
-  $('i-tempo').textContent=CONFIG.tempo;$('i-taxa').textContent=taxa(CONFIG.taxaEntrega);$('i-pag').textContent=CONFIG.pagamentos;
+  $('i-tempo').textContent=CONFIG.tempo;$('i-taxa').textContent=COMBINAR()?'Conforme o bairro':taxa(CONFIG.taxaEntrega);$('i-pag').textContent=CONFIG.pagamentos;
   $('aviso').textContent=CONFIG.aviso;$('aviso').hidden=!CONFIG.aviso;
   $('f-wa').href=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp:'https://wa.me/';
   $('f-fone').textContent=CONFIG.telefone?'WhatsApp: '+CONFIG.telefone:'';$('f-fone').hidden=!CONFIG.telefone;
@@ -165,8 +166,8 @@ function texto(){
     if(ls.length)L.push('*'+c.nome+'*',...ls,'');
   });
   L.push('Subtotal: '+fmt(T.sub));
-  if(ent)L.push('Entrega: '+taxa(T.ent));
-  L.push('*Total: '+fmt(T.tot)+'*','',ent?'*Entrega*':'*Vou retirar no local*','Nome: '+S.nome.trim());
+  if(ent)L.push('Entrega: '+(COMBINAR()?'a combinar (conforme o bairro)':taxa(T.ent)));
+  L.push('*Total: '+fmt(T.tot)+(ent&&COMBINAR()?' + entrega':'')+'*','',ent?'*Entrega*':'*Vou retirar no local*','Nome: '+S.nome.trim());
   if(ent){L.push('Endereço: '+S.rua.trim()+(S.bairro.trim()?', '+S.bairro.trim():''));if(S.ref.trim())L.push('Referência: '+S.ref.trim())}
   let p=PAG[S.pag];if(S.pag==='dinheiro')p+=S.troco.trim()?' (troco para '+fmt(troco())+')':' (sem troco)';
   L.push('Pagamento: '+p);
@@ -178,7 +179,7 @@ function cart(){
   const T=totals(),open=cartEl.classList.contains('open');
   $('clist').innerHTML=T.L.map(x=>'<li><span class="cn">'+esc(x.n)+'</span>'+act(x.k,x.n,x.q,'c')+'<span class="ct">'+fmt(x.q*x.p)+'</span></li>').join('');
   $('cempty').hidden=!!T.q;
-  $('t-sub').textContent=fmt(T.sub);$('t-ent-row').hidden=S.modo!=='entrega';$('t-ent').textContent=taxa(T.ent);$('t-tot').textContent=fmt(T.tot);
+  $('t-sub').textContent=fmt(T.sub);$('t-ent-row').hidden=S.modo!=='entrega';$('t-ent').textContent=taxa(T.ent);$('t-tot').textContent=fmt(T.tot);$('t-tot-l').textContent=S.modo==='entrega'&&COMBINAR()?'Total sem a entrega':'Total';
   $('bar').hidden=!T.q||open;$('b-q').textContent=T.q;$('b-tot').textContent=fmt(T.tot);
   if(T.q)$('e-cart').textContent='';
   link();
