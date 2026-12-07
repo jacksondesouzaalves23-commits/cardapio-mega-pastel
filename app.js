@@ -72,16 +72,16 @@ const MENU=[
   {id:'original',f:'fotos/original.webp',n:'Original',d:'Cerveja.',p:8.99},
   {id:'agua',f:'fotos/agua.webp',n:'Água',p:5.00}]},
  {id:'adicionais',nome:'Adicionais',sub:'Para turbinar o pastel. Nas observações, diga em qual pastel vai cada adicional.',itens:[
-  {id:'ad-queijo',n:'Queijo',c:'Adicional de queijo',p:4.00},
-  {id:'ad-catupiry',n:'Catupiry',c:'Adicional de catupiry',p:4.00},
-  {id:'ad-cheddar',n:'Cheddar',c:'Adicional de cheddar',p:4.00},
-  {id:'ad-carne',n:'Carne',c:'Adicional de carne',p:5.00},
-  {id:'ad-frango',n:'Frango',c:'Adicional de frango',p:3.50},
-  {id:'ad-ovo',n:'Ovo',c:'Adicional de ovo',p:2.00},
-  {id:'ad-calabresa',n:'Calabresa',c:'Adicional de calabresa',p:4.50},
-  {id:'ad-presunto',n:'Presunto',c:'Adicional de presunto',p:4.00},
-  {id:'ad-bacon',n:'Bacon',c:'Adicional de bacon',p:5.00},
-  {id:'ad-molho',n:'Molho Verde',c:'Adicional de molho verde',p:3.00}]}
+  {id:'ad-queijo',f:'fotos/ad-queijo.webp',n:'Queijo',c:'Adicional de queijo',p:4.00},
+  {id:'ad-catupiry',f:'fotos/ad-catupiry.webp',n:'Catupiry',c:'Adicional de catupiry',p:4.00},
+  {id:'ad-cheddar',f:'fotos/ad-cheddar.webp',n:'Cheddar',c:'Adicional de cheddar',p:4.00},
+  {id:'ad-carne',f:'fotos/ad-carne.webp',n:'Carne',c:'Adicional de carne',p:5.00},
+  {id:'ad-frango',f:'fotos/ad-frango.webp',n:'Frango',c:'Adicional de frango',p:3.50},
+  {id:'ad-ovo',f:'fotos/ad-ovo.webp',n:'Ovo',c:'Adicional de ovo',p:2.00},
+  {id:'ad-calabresa',f:'fotos/ad-calabresa.webp',n:'Calabresa',c:'Adicional de calabresa',p:4.50},
+  {id:'ad-presunto',f:'fotos/ad-presunto.webp',n:'Presunto',c:'Adicional de presunto',p:4.00},
+  {id:'ad-bacon',f:'fotos/ad-bacon.webp',n:'Bacon',c:'Adicional de bacon',p:5.00},
+  {id:'ad-molho',f:'fotos/ad-molho.webp',n:'Molho Verde',c:'Adicional de molho verde',p:3.00}]}
 ];
 /* ====== fim da parte editável ====== */
 
