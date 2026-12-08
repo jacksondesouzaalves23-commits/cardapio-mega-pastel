@@ -48,6 +48,17 @@ const MENU=[
   {id:'prestigiopreto',f:'fotos/prestigiopreto.webp',n:'Prestígio',d:'Chocolate preto e coco.',c:'Prestígio (preto e coco)',p:15.00},
   {id:'prestigiobranco',f:'fotos/prestigiobranco.webp',n:'Prestígio Branco',d:'Chocolate branco e coco.',c:'Prestígio (branco e coco)',p:15.00},
   {id:'shot',f:'fotos/shot.webp',n:'Shot',d:'Chocolate preto e amendoim.',c:'Shot (preto e amendoim)',p:15.00}]},
+ {id:'acai',nome:'Açaí',aba:'Açaí',sub:'Sabor em cada colher! Copo de 300 ml ou 500 ml.',foto:'cat-acai.webp',alt:'Copo de açaí com banana, granola e morango',itens:[
+  {id:'acai-chocokids',f:'fotos/acai-chocokids.webp',n:'ChocoKids',c:'Açaí ChocoKids',d:'Leite Ninho, leite condensado, chocoboll, confetes e creme de avelã.',p:{'300 ml':22,'500 ml':26}},
+  {id:'acai-mega',f:'fotos/acai-mega.webp',n:'Mega Açaí',c:'Açaí Mega Açaí',d:'Leite Ninho, leite condensado, banana, granola e paçoca.',p:{'300 ml':22,'500 ml':26}},
+  {id:'acai-crocancia',f:'fotos/acai-crocancia.webp',n:'Mega Crocância',c:'Açaí Mega Crocância',d:'Amendoim, paçoca, granola, leite condensado e leite Ninho.',p:{'300 ml':22,'500 ml':26}},
+  {id:'acai-sensacao',f:'fotos/acai-sensacao.webp',n:'Sensação',c:'Açaí Sensação',d:'Leite Ninho, leite condensado, morango e creme de Ninho.',p:{'300 ml':22,'500 ml':26}},
+  {id:'acai-monte',f:'fotos/acai-monte.webp',n:'Monte do Seu Jeito',c:'Açaí Monte do Seu Jeito (500 ml)',d:'Copo de 500 ml com 4 complementos: banana, morango, leite Ninho, leite condensado, granola ou chocoboll. Escreva quais nas observações.',p:34.99},
+  {id:'aa-pacoca',f:'fotos/aa-pacoca.webp',n:'Paçoca',c:'Adicional de paçoca (açaí)',d:'Adicional para o açaí.',p:3},
+  {id:'aa-avela',f:'fotos/aa-avela.webp',n:'Creme de Avelã',c:'Adicional de creme de avelã (açaí)',d:'Adicional para o açaí.',p:3},
+  {id:'aa-ninho',f:'fotos/aa-ninho.webp',n:'Creme de Ninho',c:'Adicional de creme de Ninho (açaí)',d:'Adicional para o açaí.',p:3},
+  {id:'aa-kitkat',f:'fotos/aa-kitkat.webp',n:'KitKat',c:'Adicional de KitKat (açaí)',d:'Adicional para o açaí.',p:3},
+  {id:'aa-confete',f:'fotos/aa-confete.webp',n:'Confete de Chocolate',c:'Adicional de confete de chocolate (açaí)',d:'Adicional para o açaí.',p:3}]},
  {id:'batatas',nome:'Batatas Fritas',aba:'Batatas',sub:'Porções de 150 g, 500 g e 800 g.',itens:[
   {id:'batata150',f:'fotos/batata150.webp',n:'Batata Frita 150 g',p:10.00},
   {id:'batata500',f:'fotos/batata500.webp',n:'Batata Frita 500 g',p:36.99},
@@ -143,15 +154,16 @@ function act(k,nm,q,z){
   return q?'<div class="step"><button type="button" data-op="-" data-id="'+k+'" data-z="'+z+'" aria-label="Tirar um '+n+'">−</button><output>'+q+'</output><button type="button" data-op="+" data-id="'+k+'" data-z="'+z+'" aria-label="Mais um '+n+'">+</button></div>'
    :'<button type="button" class="add" data-op="+" data-id="'+k+'" data-z="'+z+'" aria-label="Adicionar '+n+'">Adicionar</button>';
 }
+const tid=x=>String(x).replace(/[^a-z0-9]/gi,'');
 function tamsHTML(it){
   const ts=tams(it);if(!ts)return '';const t=tamOf(it);
-  return '<div class="tams" role="radiogroup" aria-label="Tamanho do pastel de '+esc(it.n)+'">'+ts.map(x=>{const q=S.cart[keyOf(it,x)]||0;
-    return '<label><input type="radio" name="t-'+it.id+'" value="'+x+'" data-it="'+it.id+'"'+(x===t?' checked':'')+'><span>'+x+'</span><b class="tq" id="q-'+it.id+'-'+x+'" aria-hidden="true"'+(q?'':' hidden')+'>'+q+'</b></label>'}).join('')+'</div>';
+  return '<div class="tams" role="radiogroup" aria-label="Tamanho de '+esc(it.n)+'">'+ts.map(x=>{const q=S.cart[keyOf(it,x)]||0;
+    return '<label><input type="radio" name="t-'+it.id+'" value="'+x+'" data-it="'+it.id+'"'+(x===t?' checked':'')+'><span>'+x+'</span><b class="tq" id="q-'+it.id+'-'+tid(x)+'" aria-hidden="true"'+(q?'':' hidden')+'>'+q+'</b></label>'}).join('')+'</div>';
 }
 function upItem(id){
   const it=ITEM[id],t=tamOf(it),k=keyOf(it,t);
   $('a-'+id).innerHTML=act(k,nome(it,t),S.cart[k]||0,'m');$('p-'+id).textContent=fmt(preco(it,t));
-  (tams(it)||[]).forEach(x=>{const b=$('q-'+id+'-'+x),q=S.cart[keyOf(it,x)]||0;b.textContent=q;b.hidden=!q});
+  (tams(it)||[]).forEach(x=>{const b=$('q-'+id+'-'+tid(x)),q=S.cart[keyOf(it,x)]||0;b.textContent=q;b.hidden=!q});
 }
 function menu(){
   $('tabs').innerHTML=MENU.map(c=>'<a href="#c-'+c.id+'" data-t="'+c.id+'">'+esc(c.aba||c.nome)+'</a>').join('');
